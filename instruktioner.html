@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="UTF-8" />
+  <title>React Portfolio – Instruktioner</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/vs2015.min.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 900px;
+      margin: 40px auto;
+      padding: 0 24px;
+      color: #222;
+      line-height: 1.6;
+    }
+    h1 {
+      background: rgb(12, 27, 71);
+      color: white;
+      padding: 20px 24px;
+      border-radius: 8px;
+    }
+    h2 {
+      color: rgb(12, 27, 71);
+      border-bottom: 2px solid rgb(12, 27, 71);
+      padding-bottom: 4px;
+      margin-top: 40px;
+    }
+    h3 {
+      color: #444;
+      margin-bottom: 4px;
+    }
+    pre {
+      background: #f4f4f4;
+      border-left: 4px solid rgb(12, 27, 71);
+      padding: 16px;
+      border-radius: 4px;
+      overflow-x: auto;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+    code {
+      font-family: "Courier New", monospace;
+    }
+    .kommentar {
+      background: #eaf4e8;
+      border-left: 4px solid #4caf50;
+      padding: 10px 16px;
+      border-radius: 4px;
+      margin: 8px 0 16px 0;
+      font-size: 14px;
+    }
+    .filstruktur {
+      background: #f4f4f4;
+      padding: 16px;
+      border-radius: 4px;
+      font-family: "Courier New", monospace;
+      font-size: 14px;
+    }
+    .hljs-comment {
+      color: #6A9955 !important;
+    }
+    @media print {
+      pre { page-break-inside: avoid; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    }
+  </style>
+</head>
+<body>
+
+  <h1>React Portfolio – Instruktioner</h1>
+
+  <h2>Filstruktur</h2>
+  <div class="filstruktur">
+    src/<br>
+    ├── App.jsx<br>
+    ├── App.css<br>
+    ├── assets/<br>
+    │&nbsp;&nbsp;&nbsp;└── dinbild.jpg<br>
+    └── components/<br>
+    &nbsp;&nbsp;&nbsp;&nbsp;├── Header.jsx<br>
+    &nbsp;&nbsp;&nbsp;&nbsp;├── Hero.jsx<br>
+    &nbsp;&nbsp;&nbsp;&nbsp;└── Profil.jsx
+  </div>
+  <div class="kommentar">
+    <code>App.jsx</code> är startpunkten – den samlar alla komponenter. <code>components/</code> är mappen där vi lägger varje del av sidan som en egen fil. <code>assets/</code> är där bilder sparas.
+  </div>
+
+  <h2>Steg 1 – Skapa components-mappen</h2>
+  <p>Skapa en mapp som heter <code>components</code> inuti <code>src/</code>.</p>
+  <div class="kommentar">
+    Vi skapar en egen mapp för att hålla ordning. Varje komponent får sin egen fil istället för att allt ligger på ett ställe.
+  </div>
+
+  <h2>Steg 2 – src/components/Header.jsx</h2>
+  <pre><code class="language-jsx">function Header() {
+  return (
+    &lt;header className="header"&gt;
+      &lt;h2 className="header-titel"&gt;Min Portfolio&lt;/h2&gt;
+      &lt;nav className="header-nav"&gt;
+        &lt;a href="#om-mig" className="nav-lank"&gt;Om mig&lt;/a&gt;
+        &lt;a href="#projekt" className="nav-lank"&gt;Projekt&lt;/a&gt;
+        &lt;a href="#kontakt" className="nav-lank"&gt;Kontakt&lt;/a&gt;
+      &lt;/nav&gt;
+    &lt;/header&gt;
+  );
+}
+
+export default Header;</code></pre>
+  <div class="kommentar">
+    <code>function Header()</code> skapar en komponent. Den returnerar JSX – det ser ut som HTML men är React-kod.<br>
+    <code>className</code> används istället för <code>class</code> i React.<br>
+    <code>&lt;nav&gt;</code> är en HTML-tagg för navigation.<br>
+    <code>href="#om-mig"</code> scrollar till sektionen med <code>id="om-mig"</code> på sidan.<br>
+    <code>export default</code> gör att andra filer kan importera och använda Header.
+  </div>
+
+  <h2>Steg 3 – src/components/Hero.jsx</h2>
+  <p>Lägg din bild i <code>src/assets/</code> och byt ut <code>dinbild.jpg</code>.</p>
+  <pre><code class="language-jsx">import bild from "../assets/dinbild.jpg";
+
+function Hero() {
+  return (
+    &lt;section className="hero"&gt;
+      &lt;div className="hero-text"&gt;
+        &lt;h1&gt;Hej, jag är [Ditt namn]!&lt;/h1&gt;
+        &lt;p&gt;Välkommen till min portfolio.&lt;/p&gt;
+        &lt;p&gt;Jag är en passionerad utvecklare som älskar att skapa webbplatser.&lt;/p&gt;
+        &lt;p&gt;Här kan du se mina projekt och lära känna mig lite bättre.&lt;/p&gt;
+      &lt;/div&gt;
+      &lt;img src={bild} alt="Min bild" className="hero-bild" /&gt;
+    &lt;/section&gt;
+  );
+}
+
+export default Hero;</code></pre>
+  <div class="kommentar">
+    <code>import bild from "../assets/dinbild.jpg"</code> hämtar bilden från assets-mappen. <code>../</code> betyder att vi går upp en mapp (ut ur components/) och sedan in i assets/.<br>
+    <code>{bild}</code> med klammerparenteser används för att skicka in JavaScript-värden i JSX.<br>
+    <code>alt</code> är en beskrivning av bilden för personer som använder skärmläsare.
+  </div>
+
+  <h2>Steg 4 – src/components/Profil.jsx</h2>
+  <pre><code class="language-jsx">function Profil() {
+  return (
+    &lt;div&gt;
+      &lt;h1&gt;[Ditt namn]&lt;/h1&gt;
+      &lt;p&gt;Skriv något om dig själv här.&lt;/p&gt;
+      &lt;a href="https://www.google.com/" className="knapp"&gt;
+        Besök min sida
+      &lt;/a&gt;
+    &lt;/div&gt;
+  );
+}
+
+export default Profil;</code></pre>
+  <div class="kommentar">
+    En enkel komponent med namn, text och en länk. <code>&lt;a&gt;</code> är en vanlig länk – vi ger den klassen <code>knapp</code> för att styra hur den ser ut i CSS.
+  </div>
+
+  <h2>Steg 5 – src/App.jsx</h2>
+  <pre><code class="language-jsx">import "./App.css";
+import Header from "./components/Header";
+import Hero from "./components/Hero";
+import Profil from "./components/Profil";
+
+function App() {
+  return (
+    &lt;&gt;
+      &lt;Header /&gt;
+      &lt;Hero /&gt;
+      &lt;Profil /&gt;
+    &lt;/&gt;
+  );
+}
+
+export default App;</code></pre>
+  <div class="kommentar">
+    <code>App</code> är huvudkomponenten som samlar allt. Vi importerar varje komponent från sin fil och använder dem som HTML-taggar.<br>
+    <code>&lt;&gt;...&lt;/&gt;</code> kallas fragment – håller ihop komponenterna utan att lägga till ett extra element i HTML-koden.<br>
+    <code>export default App</code> gör att React vet att App är startpunkten.
+  </div>
+
+  <h2>Steg 6 – src/App.css</h2>
+  <pre><code class="language-css">/* Header – blå bakgrund med titel och nav bredvid varandra */
+.header {
+  background: rgb(12, 27, 71); /* bakgrundsfärg */
+  color: white;                 /* textfärg */
+  padding: 16px 24px;           /* luft inuti elementet */
+  border-radius: 8px;           /* rundade hörn */
+  margin-bottom: 16px;          /* avstånd nedåt */
+  max-width: 1000px;            /* max bredd */
+  display: flex;                /* placerar barn-element bredvid varandra */
+  justify-content: space-between; /* titel till vänster, nav till höger */
+  align-items: center;          /* centrerar vertikalt */
+}
+
+/* Nav-länkarna placeras bredvid varandra */
+.header-nav {
+  display: flex;
+  gap: 16px; /* avstånd mellan länkarna */
+}
+
+/* Styling på varje nav-länk */
+.nav-lank {
+  color: white;
+  text-decoration: none;                /* tar bort understrykning */
+  background: rgba(255, 255, 255, 0.2); /* vit med 20% genomskinlighet */
+  padding: 6px 12px;
+  border-radius: 4px;
+}
+
+/* När man håller muspekaren över länken */
+.nav-lank:hover {
+  text-decoration: underline;
+}
+
+/* Hero – text till vänster och bild till höger */
+.hero {
+  display: flex;                  /* placerar text och bild bredvid varandra */
+  justify-content: space-between; /* text vänster, bild höger */
+  align-items: center;            /* centrerar vertikalt */
+  padding: 40px;
+  max-width: 1000px;
+}
+
+/* Texten tar upp all tillgänglig bredd bredvid bilden */
+.hero-text {
+  flex: 1;
+}
+
+/* Bilden i hero-sektionen */
+.hero-bild {
+  width: 450px;
+  border-radius: 8px;
+}
+
+/* Knappen på Profil-komponenten */
+.knapp {
+  display: inline-block; /* gör att länken beter sig som en knapp */
+  margin-top: 10px;
+  padding: 10px 16px;
+  background: royalblue;
+  color: white;
+  text-decoration: none; /* tar bort understrykning */
+  border-radius: 6px;
+}</code></pre>
+  <div class="kommentar">
+    CSS-kommentarer skrivs med <code>/* text */</code>. De syns inte på sidan – de är bara till för dig som läser koden.
+  </div>
+
+  <script>hljs.highlightAll();</script>
+</body>
+</html>
