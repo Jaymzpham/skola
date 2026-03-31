@@ -11,6 +11,7 @@
   },
   "dependencies": {
     "react": "^19.2.4",
+    "react-do": "^1.1.6",
     "react-dom": "^19.2.4",
     "react-router-dom": "^7.13.2"
   },

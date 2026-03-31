@@ -7,7 +7,7 @@ function Header() {
       <nav className="header-nav">
         <Link to="/om-mig" className="nav-lank">Om mig</Link>
         <a href="/#projekt" className="nav-lank">Projekt</a>
-        <a href="/#kontakt" className="nav-lank">Kontakt</a>
+        <Link to="/kontakt" className="nav-lank">Kontakt</Link>
       </nav>
     </header>
   );

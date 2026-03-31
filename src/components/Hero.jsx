@@ -1,4 +1,4 @@
-import heroBild from '../assets/header2.jpg';
+import heroBild from '../assets/header3.jpg';
 
 function Hero() {
   return (

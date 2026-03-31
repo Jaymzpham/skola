@@ -3,9 +3,9 @@ import "./App.css";
 import Header from "./components/Header";
 import Hero from "./components/Hero";
 import Projekt from "./components/Projekt";
-import Kontakt from "./components/Kontakt";
 import Footer from "./components/Footer";
 import OmMig from "./pages/OmMig";
+import Contact from "./pages/contact";
 
 function Hem() {
   return (
@@ -13,7 +13,6 @@ function Hem() {
       <Header />
       <Hero />
       <Projekt />
-      <Kontakt />
       <Footer />
     </>
   );
@@ -25,6 +24,7 @@ function App() {
       <Routes>
         <Route path="/" element={<Hem />} />
         <Route path="/om-mig" element={<OmMig />} />
+        <Route path="/kontakt" element={<Contact />} />
       </Routes>
     </BrowserRouter>
   );

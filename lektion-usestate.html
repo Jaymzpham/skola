@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>useState – Lektion Vecka 14</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      font-size: 14px;
+      color: #1a1a2e;
+      background: #fff;
+      padding: 48px;
+      max-width: 860px;
+      margin: 0 auto;
+    }
+
+    /* ── Rubrik ── */
+    .lektion-header {
+      border-left: 6px solid #5483B3;
+      padding-left: 20px;
+      margin-bottom: 36px;
+    }
+    .lektion-header .vecka {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      color: #7DA0CA;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+    .lektion-header h1 {
+      font-size: 28px;
+      font-weight: 800;
+      color: #1a1a2e;
+    }
+    .lektion-header .undertitel {
+      font-size: 14px;
+      color: #5483B3;
+      margin-top: 4px;
+    }
+
+    /* ── Sektioner ── */
+    h2 {
+      font-size: 16px;
+      font-weight: 700;
+      color: #fff;
+      background: linear-gradient(135deg, #5483B3, #7DA0CA);
+      padding: 8px 16px;
+      border-radius: 8px;
+      margin: 32px 0 14px;
+    }
+    h3 {
+      font-size: 14px;
+      font-weight: 700;
+      color: #1a1a2e;
+      margin: 20px 0 8px;
+    }
+    p, li {
+      line-height: 1.7;
+      color: #333;
+    }
+    ul, ol {
+      padding-left: 22px;
+      margin: 8px 0;
+    }
+    li { margin-bottom: 4px; }
+
+    /* ── Kod ── */
+    pre {
+      background: #021024;
+      color: #C1E8FF;
+      border-radius: 10px;
+      padding: 20px 24px;
+      font-family: 'Consolas', 'Courier New', monospace;
+      font-size: 13px;
+      line-height: 1.65;
+      overflow-x: auto;
+      margin: 12px 0;
+    }
+    code {
+      font-family: 'Consolas', 'Courier New', monospace;
+      background: #eaf1f8;
+      color: #5483B3;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-size: 13px;
+    }
+    pre code {
+      background: none;
+      color: inherit;
+      padding: 0;
+      font-size: inherit;
+    }
+
+    /* Syntax highlight - enkel */
+    .kw  { color: #7DA0CA; font-weight: bold; }   /* keyword */
+    .fn  { color: #C1E8FF; }                       /* function */
+    .str { color: #a8ff78; }                       /* string */
+    .cmt { color: #546e8a; font-style: italic; }   /* comment */
+    .tag { color: #7DA0CA; }                       /* jsx tag */
+    .atr { color: #C1E8FF; }                       /* attribute */
+
+    /* ── Varning/tips-rutor ── */
+    .box {
+      border-radius: 10px;
+      padding: 16px 20px;
+      margin: 14px 0;
+    }
+    .box-varning {
+      background: #fff4e5;
+      border-left: 4px solid #f0a500;
+    }
+    .box-varning strong { color: #b36b00; }
+    .box-tips {
+      background: #eafbee;
+      border-left: 4px solid #3a7d44;
+    }
+    .box-tips strong { color: #2a5e32; }
+    .box-info {
+      background: #eaf1f8;
+      border-left: 4px solid #5483B3;
+    }
+    .box-info strong { color: #2a4f7a; }
+
+    /* ── Tabell ── */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 14px 0;
+    }
+    th {
+      background: #052659;
+      color: #C1E8FF;
+      padding: 10px 14px;
+      text-align: left;
+      font-size: 13px;
+    }
+    td {
+      padding: 10px 14px;
+      border-bottom: 1px solid #e0e6ed;
+      font-size: 13px;
+      vertical-align: top;
+    }
+    tr:nth-child(even) td { background: #f4f6f8; }
+
+    /* ── Tids-badges ── */
+    .tid {
+      display: inline-block;
+      background: #052659;
+      color: #7DA0CA;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-right: 8px;
+      letter-spacing: 0.05em;
+    }
+
+    /* ── Uppgifts-kort ── */
+    .uppgift {
+      border: 1px solid #d0dce8;
+      border-radius: 12px;
+      padding: 18px 22px;
+      margin: 12px 0;
+    }
+    .uppgift-titel {
+      font-weight: 700;
+      color: #1a1a2e;
+      margin-bottom: 6px;
+    }
+    .badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 10px;
+      border-radius: 999px;
+      margin-left: 8px;
+      vertical-align: middle;
+    }
+    .badge-enkel  { background: #eafbee; color: #2a5e32; }
+    .badge-medel  { background: #fff4e5; color: #b36b00; }
+    .badge-bonus  { background: #eaf1f8; color: #2a4f7a; }
+
+    /* ── Print ── */
+    @media print {
+      body { padding: 24px; font-size: 13px; }
+      pre  { font-size: 12px; }
+      h2   { break-after: avoid; }
+      .uppgift { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- RUBRIK -->
+  <div class="lektion-header">
+    <div class="vecka">Vecka 14 · Måndag · 10–12</div>
+    <h1>useState – Reaktivt UI</h1>
+    <div class="undertitel">React · Interaktivitet · State management</div>
+  </div>
+
+
+  <!-- PROBLEM -->
+  <h2>Problemet med vanliga variabler</h2>
+  <p>Hittills har era React-sidor varit statiska. Nu ska ni lära er att skapa sidor som <strong>uppdaterar sig</strong> när användaren interagerar med dem.</p>
+  <p style="margin-top:10px">Om man försöker uppdatera en vanlig variabel händer ingenting på skärmen:</p>
+  <pre><code><span class="kw">function</span> <span class="fn">Räknare</span>() {
+  <span class="kw">let</span> antal = 0; <span class="cmt">// vanlig variabel</span>
+
+  <span class="kw">function</span> <span class="fn">öka</span>() {
+    antal = antal + 1; <span class="cmt">// ändras i minnet...</span>
+    <span class="cmt">// ...men sidan uppdateras INTE!</span>
+  }
+
+  <span class="kw">return</span> <span class="tag">&lt;button</span> <span class="atr">onClick</span>={öka}<span class="tag">&gt;</span>Klick: {antal}<span class="tag">&lt;/button&gt;</span>;
+}</code></pre>
+  <div class="box box-info">
+    <strong>Varför?</strong> React vet inte att <code>antal</code> har ändrats och ritar därför inte om sidan.
+  </div>
+
+
+  <!-- LÖSNING -->
+  <h2>Lösningen: useState</h2>
+  <p>Med <code>useState</code> berättar man för React: <em>"den här datan är viktig – när den ändras, rita om sidan"</em>.</p>
+  <pre><code><span class="kw">import</span> { useState } <span class="kw">from</span> <span class="str">'react'</span>;
+
+<span class="kw">function</span> <span class="fn">Räknare</span>() {
+  <span class="cmt">// antal    = nuvarande värde</span>
+  <span class="cmt">// setAntal = funktionen som ändrar värdet</span>
+  <span class="cmt">// 0        = startvärdet</span>
+  <span class="kw">const</span> [antal, setAntal] = useState(0);
+
+  <span class="kw">function</span> <span class="fn">öka</span>() {
+    setAntal(antal + 1); <span class="cmt">// React vet nu att det ändrats!</span>
+  }
+
+  <span class="kw">return</span> (
+    <span class="tag">&lt;div&gt;</span>
+      <span class="tag">&lt;p&gt;</span>Antal klick: {antal}<span class="tag">&lt;/p&gt;</span>
+      <span class="tag">&lt;button</span> <span class="atr">onClick</span>={öka}<span class="tag">&gt;</span>Klicka mig!<span class="tag">&lt;/button&gt;</span>
+    <span class="tag">&lt;/div&gt;</span>
+  );
+}</code></pre>
+
+
+  <!-- REGLER -->
+  <h2>Viktiga regler</h2>
+  <table>
+    <thead>
+      <tr><th>Regel</th><th>Fel</th><th>Rätt</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Ändra aldrig state direkt</td>
+        <td><code>antal = 5</code></td>
+        <td><code>setAntal(5)</code></td>
+      </tr>
+      <tr>
+        <td>Anropa set-funktionen korrekt</td>
+        <td><code>setAntal = antal + 1</code></td>
+        <td><code>setAntal(antal + 1)</code></td>
+      </tr>
+      <tr>
+        <td>Importera useState</td>
+        <td>Glömmer import</td>
+        <td><code>import { useState } from 'react'</code></td>
+      </tr>
+    </tbody>
+  </table>
+  <div class="box box-tips">
+    <strong>Tips:</strong> State kan vara vad som helst – ett tal, en text, <code>true/false</code>, en lista, ett objekt. Varje gång state ändras ritar React om komponenten automatiskt.
+  </div>
+
+
+  <!-- EXEMPEL FRÅN ER PORTFOLIO -->
+  <h2>Exempel 1 – Kontaktformuläret (er portfoliosida)</h2>
+  <p>När användaren skickar formuläret byter vi ut det mot ett bekräftelsemeddelande:</p>
+  <pre><code><span class="kw">import</span> { useState } <span class="kw">from</span> <span class="str">'react'</span>;
+
+<span class="kw">function</span> <span class="fn">Kontakt</span>() {
+  <span class="kw">const</span> [skickad, setSkickad] = useState(<span class="kw">false</span>);
+
+  <span class="kw">function</span> <span class="fn">hanteraSkicka</span>(e) {
+    e.preventDefault();   <span class="cmt">// stoppar sidans reload</span>
+    setSkickad(<span class="kw">true</span>);
+  }
+
+  <span class="kw">return</span> (
+    <span class="tag">&lt;section&gt;</span>
+      {skickad ? (
+        <span class="tag">&lt;p&gt;</span>Tack! Ditt meddelande är skickat.<span class="tag">&lt;/p&gt;</span>
+      ) : (
+        <span class="tag">&lt;form</span> <span class="atr">onSubmit</span>={hanteraSkicka}<span class="tag">&gt;</span>
+          <span class="cmt">{/* ...inputs... */}</span>
+          <span class="tag">&lt;button</span> <span class="atr">type</span>=<span class="str">"submit"</span><span class="tag">&gt;</span>Skicka<span class="tag">&lt;/button&gt;</span>
+        <span class="tag">&lt;/form&gt;</span>
+      )}
+    <span class="tag">&lt;/section&gt;</span>
+  );
+}</code></pre>
+  <div class="box box-info">
+    <strong>Notera:</strong> <code>skickad ? (...) : (...)</code> är en ternär operator – <em>"om skickad är true, visa det första, annars visa det andra"</em>.
+  </div>
+
+
+  <h2>Exempel 2 – Projektkortet (er portfoliosida)</h2>
+  <p>Varje projektkort har en knapp som visar/döljer en beskrivning:</p>
+  <pre><code><span class="kw">import</span> { useState } <span class="kw">from</span> <span class="str">'react'</span>;
+
+<span class="kw">function</span> <span class="fn">ProjektKort</span>({ titel, beskrivning }) {
+  <span class="kw">const</span> [visaInfo, setVisaInfo] = useState(<span class="kw">false</span>);
+
+  <span class="kw">return</span> (
+    <span class="tag">&lt;div&gt;</span>
+      <span class="tag">&lt;h3&gt;</span>{titel}<span class="tag">&lt;/h3&gt;</span>
+
+      <span class="tag">&lt;button</span> <span class="atr">onClick</span>={() => setVisaInfo(!visaInfo)}<span class="tag">&gt;</span>
+        {visaInfo ? <span class="str">'Visa mindre'</span> : <span class="str">'Visa mer'</span>}
+      <span class="tag">&lt;/button&gt;</span>
+
+      {visaInfo &amp;&amp; <span class="tag">&lt;p&gt;</span>{beskrivning}<span class="tag">&lt;/p&gt;</span>}
+    <span class="tag">&lt;/div&gt;</span>
+  );
+}</code></pre>
+  <div class="box box-info">
+    <strong>Notera:</strong> <code>!visaInfo</code> vänder på värdet – <code>false</code> blir <code>true</code> och tvärtom. <code>visaInfo &amp;&amp; &lt;p&gt;...&lt;/p&gt;</code> visar elementet bara när <code>visaInfo</code> är <code>true</code>.
+  </div>
+
+
+  <!-- LEKTIONSPLAN -->
+  <h2>Lektionsplan (2 timmar)</h2>
+
+  <h3><span class="tid">20 min</span> Del 1 – Skapa problemet</h3>
+  <p>Eleverna kodar den <strong>trasiga räknaren</strong> med en vanlig variabel. De klickar – ingenting händer. Diskutera i 2–3 minuter: <em>"Varför fungerar det inte?"</em></p>
+
+  <h3><span class="tid">30 min</span> Del 2 – Genomgång useState</h3>
+  <p>Bygg lösningen live från grunden. Skriv rad för rad. Förklara destruktureringen <code>[antal, setAntal]</code>. Visa sedan Exempel 1 (Kontakt) och Exempel 2 (Projektkort) direkt i portfoliosidan.</p>
+
+  <h3><span class="tid">40 min</span> Del 3 – Eleverna kodar</h3>
+  <div class="uppgift">
+    <div class="uppgift-titel">Uppgift 1 <span class="badge badge-enkel">Enkel</span></div>
+    <p>Lägg till bekräftelse i kontaktformuläret. Formuläret ska försvinna och ett tackmeddelande ska visas när man klickar Skicka.</p>
+  </div>
+  <div class="uppgift">
+    <div class="uppgift-titel">Uppgift 2 <span class="badge badge-medel">Medel</span></div>
+    <p>Lägg till "Visa mer / Visa mindre" på projektkortet. Varje kort ska ha sin egna state – de ska inte påverka varandra.</p>
+  </div>
+  <div class="uppgift">
+    <div class="uppgift-titel">Bonusuppgift <span class="badge badge-bonus">Bonus</span></div>
+    <p>Skapa en like-knapp i Hero-sektionen. Den ska räkna upp antal likes och byta text: <code>"Gilla" → "Gillad ❤️ (1)"</code>.</p>
+  </div>
+
+  <h3><span class="tid">20 min</span> Del 4 – Genomgång och frågor</h3>
+  <p>1–2 elever visar sin lösning. Kontrollera regeln: <em>"Vad händer om du skriver <code>antal = antal + 1</code> direkt?"</em></p>
+
+
+  <!-- VANLIGA MISSTAG -->
+  <h2>Vanliga misstag – varna för dessa i förväg</h2>
+  <div class="box box-varning">
+    <strong>Misstag 1:</strong> Direkt mutation – <code>antal = antal + 1</code>. Fungerar inte. Använd alltid set-funktionen.
+  </div>
+  <div class="box box-varning">
+    <strong>Misstag 2:</strong> Glömmer importen. Utan <code>import { useState } from 'react'</code> kraschar koden.
+  </div>
+  <div class="box box-varning">
+    <strong>Misstag 3:</strong> <code>setAntal = antal + 1</code> istället för <code>setAntal(antal + 1)</code>. Parenteserna är viktiga!
+  </div>
+
+</body>
+</html>
