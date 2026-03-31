@@ -24,6 +24,13 @@
   box-shadow: 0 6px 20px rgba(84, 131, 179, 0.5);
 }
 
+/* ── Layout (sticky footer) ──────────────────────── */
+.layout {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
 /* ── Header ──────────────────────────────────────── */
 .header {
   position: sticky;
@@ -284,6 +291,7 @@
 
 /* ── Footer ──────────────────────────────────────── */
 .footer {
+  margin-top: auto;
   background: #dde6ef;
   color: #5483B3;
   text-align: center;
@@ -367,7 +375,6 @@
 .om-mig {
   padding: 80px 48px;
   background: #f4f6f8;
-  min-height: calc(100vh - 130px);
   display: flex;
   align-items: flex-start;
   justify-content: center;

@@ -10,10 +10,8 @@ import Contact from "./pages/contact";
 function Hem() {
   return (
     <>
-      <Header />
       <Hero />
       <Projekt />
-      <Footer />
     </>
   );
 }
@@ -21,11 +19,15 @@ function Hem() {
 function App() {
   return (
     <BrowserRouter>
-      <Routes>
-        <Route path="/" element={<Hem />} />
-        <Route path="/om-mig" element={<OmMig />} />
-        <Route path="/kontakt" element={<Contact />} />
-      </Routes>
+      <div className="layout">
+        <Header />
+        <Routes>
+          <Route path="/" element={<Hem />} />
+          <Route path="/om-mig" element={<OmMig />} />
+          <Route path="/kontakt" element={<Contact />} />
+        </Routes>
+        <Footer />
+      </div>
     </BrowserRouter>
   );
 }

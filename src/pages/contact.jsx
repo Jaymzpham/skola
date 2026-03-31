@@ -1,15 +1,7 @@
 import Kontakt from "../components/Kontakt";
-import Header from "../components/Header";
-import Footer from "../components/Footer";
 
 function Contact() {
-  return (
-    <>
-      <Header />
-      <Kontakt />
-      <Footer />
-    </>
-  );
+  return <Kontakt />;
 }
 
 export default Contact;
