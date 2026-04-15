@@ -60,7 +60,6 @@ function Projekt() {
         ))}
       </div>
     </section>
-  
   );
 }
 

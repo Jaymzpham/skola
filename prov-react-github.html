@@ -1,0 +1,1011 @@
+﻿<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="UTF-8" />
+  <title>Prov – React, CSS, SQL & GitHub</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Georgia', serif;
+      font-size: 11.5pt;
+      color: #111;
+      background: #fff;
+    }
+
+    @page {
+      size: A4;
+      margin: 12mm;
+    }
+
+    @media print {
+      .page {
+        width: auto;
+        min-height: 0;
+        margin: 0;
+        padding: 0;
+        page-break-after: auto;
+      }
+      .page + .page { padding-top: 0; }
+      .css-page { break-before: page; page-break-before: always; }
+      .fraga, .kod, .para-ihop, .sf-tabell, .poang-box { break-inside: avoid; page-break-inside: avoid; }
+    }
+
+    .page {
+      width: 210mm;
+      margin: 0 auto;
+      padding: 10mm 18mm 0 18mm;
+    }
+    .page + .page { padding-top: 4mm; }
+    .page:last-of-type { padding-bottom: 10mm; }
+
+    /* ── RUBRIK ── */
+    .prov-header {
+      border-bottom: 2px solid #111;
+      padding-bottom: 8px;
+      margin-bottom: 12px;
+    }
+    .prov-header h1 { font-size: 15pt; }
+    .prov-header .meta { font-size: 9.5pt; color: #444; margin-top: 3px; }
+    .info-rad { display: flex; gap: 36px; margin-top: 10px; }
+    .info-rad .falt { flex: 1; border-bottom: 1px solid #555; padding-bottom: 2px; }
+    .info-rad .etikett { font-size: 9pt; color: #666; }
+
+    /* ── SEKTION ── */
+    .sektion { margin-top: 14px; }
+    .sektion-titel {
+      font-size: 12pt;
+      font-weight: bold;
+      border-left: 4px solid #111;
+      padding-left: 7px;
+      margin-bottom: 10px;
+    }
+
+    /* ── FRÅGA ── */
+    .fraga { margin-bottom: 12px; }
+    .fraga-rad { display: flex; gap: 6px; align-items: baseline; }
+    .fraga-nr { font-weight: bold; min-width: 24px; font-size: 11pt; }
+    .fraga-text { flex: 1; line-height: 1.45; font-size: 11pt; }
+    .poang { font-size: 8.5pt; color: #555; white-space: nowrap; }
+
+    .svar-linjer { margin-top: 4px; margin-left: 30px; }
+    .svar-linje { border-bottom: 1px solid #aaa; height: 20px; margin-bottom: 2px; }
+
+    .alternativ { margin-top: 4px; margin-left: 30px; }
+    .alternativ label { display: block; margin-bottom: 3px; font-size: 10.5pt; }
+
+    .kod {
+      background: #f4f4f4;
+      border: 1px solid #ccc;
+      border-radius: 3px;
+      font-family: 'Courier New', monospace;
+      font-size: 9pt;
+      padding: 5px 10px;
+      margin: 5px 0 4px 30px;
+      white-space: pre;
+      line-height: 1.45;
+    }
+
+    /* Rityta */
+    .rita-ruta {
+      margin: 6px 0 2px 30px;
+      border: 1px solid #aaa;
+      border-radius: 3px;
+      height: 40mm;
+      background: #fafafa;
+    }
+
+    /* ── PARA IHOP ── */
+    .para-ihop {
+      display: flex;
+      gap: 12px;
+      margin: 6px 0 3px 30px;
+      font-size: 10.5pt;
+    }
+    .para-ihop .kolumn { flex: 1; }
+    .para-ihop .rad {
+      display: flex;
+      align-items: center;
+      border-bottom: 1px dotted #ccc;
+      padding: 4px 0;
+      line-height: 1.35;
+    }
+    .para-ihop .rad-nr { font-weight: bold; min-width: 16px; margin-right: 4px; }
+    .svar-ruta {
+      border-bottom: 1px solid #555;
+      min-width: 24px;
+      display: inline-block;
+      margin-left: 5px;
+    }
+
+    /* ── SANT/FALSKT ── */
+    .sf-tabell {
+      margin: 6px 0 3px 30px;
+      border-collapse: collapse;
+      width: calc(100% - 30px);
+      font-size: 10.5pt;
+    }
+    .sf-tabell td { padding: 4px 6px; border-bottom: 1px dotted #ccc; vertical-align: middle; }
+    .sf-tabell .sf-svar { width: 90px; text-align: center; white-space: nowrap; }
+    .cirkel {
+      display: inline-block;
+      width: 18px; height: 18px;
+      border: 1px solid #888;
+      border-radius: 50%;
+      vertical-align: middle;
+      margin: 0 1px;
+    }
+
+    /* ── POÄNGBOX ── */
+    .poang-box {
+      border: 1px solid #999;
+      border-radius: 4px;
+      padding: 8px 12px;
+      margin-top: 14px;
+      font-size: 10pt;
+    }
+    .poang-box table { width: 100%; border-collapse: collapse; }
+    .poang-box td, .poang-box th { padding: 3px 8px; font-size: 10pt; }
+    .poang-box th { border-bottom: 1px solid #aaa; text-align: left; }
+    .poang-box .betyg-rad td { padding-top: 7px; font-style: italic; }
+
+    hr.sep { border: none; border-top: 1px dashed #ccc; margin: 14px 0 6px 0; }
+
+    .instruktioner {
+      background: #f9f9f9;
+      border: 1px solid #ddd;
+      border-radius: 3px;
+      padding: 7px 11px;
+      font-size: 9.5pt;
+      margin-bottom: 12px;
+      line-height: 1.55;
+    }
+    .instruktioner ul { padding-left: 14px; }
+    .instruktioner li { margin-bottom: 2px; }
+
+    .ny-fraga { color: inherit; }
+  </style>
+</head>
+<body>
+
+<!-- ══════════ SIDA 1 – GitHub ══════════ -->
+<div class="page">
+
+  <div class="prov-header">
+    <h1>Prov – React, CSS, SQL &amp; GitHub</h1>
+    <div class="meta">Webbutveckling &nbsp;|&nbsp; Frontend med React &nbsp;|&nbsp; Datum: _______________</div>
+    <div class="info-rad">
+      <div class="falt"><div class="etikett">Namn</div></div>
+    </div>
+  </div>
+
+  <div class="instruktioner">
+    <strong>Instruktioner:</strong>
+    <ul>
+      <li>Provet har <strong>46 frågor</strong> fördelade på 5 delar, totalt <strong>107 poäng</strong>.</li>
+      <li>Inga hjälpmedel – ingen dator, telefon eller anteckningar.</li>
+      <li>Vid flervalsfrågor, ringa in ett svar. Vid sant/falskt, ringa in S eller F.</li>
+      <li>Vid sant/falskt och para-ihop-frågor med flera rader ges delpoäng per rad, om inget annat anges.</li>
+      <li>Vid kodfrågor godkänns pseudokod om du inte minns exakt syntax.</li>
+    </ul>
+  </div>
+
+  <div class="sektion">
+    <div class="sektion-titel">Del 1 – GitHub &nbsp;<span style="font-weight:normal;font-size:10pt">(16 p | Fråga 1–8)</span></div>
+
+    <!-- Q1 -->
+    <div class="fraga">
+      <div class="fraga-rad">
+        <span class="fraga-nr">1.</span>
+        <span class="fraga-text">Vad är ett <em>repository</em> (repo) på GitHub?</span>
+        <span class="poang">(1 p)</span>
+      </div>
+      <div class="svar-linjer"><div class="svar-linje"></div><div class="svar-linje"></div></div>
+    </div>
+
+    <!-- Q2 – OFÖRÄNDRAD -->
+    <div class="fraga">
+      <div class="fraga-rad">
+        <span class="fraga-nr">2.</span>
+        <span class="fraga-text">Vad gör <code>git add .</code>? Vad gör <code>git commit -m "meddelande"</code>?</span>
+        <span class="poang">(2 p, 1 p/del)</span>
+      </div>
+      <div class="svar-linjer">
+        <div class="svar-linje"></div><div class="svar-linje"></div><div class="svar-linje"></div>
+      </div>
+    </div>
+
+    <!-- Q3 – OFÖRÄNDRAD: flerval git push -->
+    <div class="fraga">
+      <div class="fraga-rad">
+        <span class="fraga-nr">3.</span>
+        <span class="fraga-text">Vilket kommando används för att ladda upp dina commits till GitHub?</span>
+        <span class="poang">(1 p)</span>
+      </div>
+      <div class="alternativ">
+        <label><input type="radio" name="q3"> a) &nbsp;<code>git pull</code></label>
+        <label><input type="radio" name="q3"> b) &nbsp;<code>git push</code></label>
+        <label><input type="radio" name="q3"> c) &nbsp;<code>git clone</code></label>
+        <label><input type="radio" name="q3"> d) &nbsp;<code>git merge</code></label>
+      </div>
+    </div>
+
+    <!-- Q4 -->
+    <div class="fraga">
+      <div class="fraga-rad">
+        <span class="fraga-nr">4.</span>
+        <span class="fraga-text">Vad är skillnaden mellan att spara en fil på datorn och att pusha ändringen till GitHub?</span>
+        <span class="poang">(2 p, 1 p/del)</span>
+      </div>
+      <div class="svar-linjer">
+        <div class="svar-linje"></div><div class="svar-linje"></div><div class="svar-linje"></div>
+      </div>
+    </div>
+
+    <!-- Q5 – OFÖRÄNDRAD: skriv 3 kommandon -->
+    <div class="fraga">
+      <div class="fraga-rad">
+        <span class="fraga-nr">5.</span>
+        <span class="fraga-text">Skriv de tre Git-kommandon du kör för att spara och ladda upp dina ändringar, i rätt ordning.</span>
+        <span class="poang">(3 p, 1 p/kommando)</span>
+      </div>
+      <div class="svar-linjer">
+        <div class="svar-linje"></div><div class="svar-linje"></div><div class="svar-linje"></div>
+      </div>
+    </div>
+
+    <!-- Q6 – NY -->
+    <div class="fraga ny-fraga">
+      <div class="fraga-rad">
+        <span class="fraga-nr">6.</span>
+        <span class="fraga-text">Vad är skillnaden mellan <em>Git</em> och <em>GitHub</em>?</span>
+        <span class="poang">(2 p, 1 p/del)</span>
+      </div>
+      <div class="svar-linjer"><div class="svar-linje"></div><div class="svar-linje"></div></div>
+    </div>
+
+    <!-- Q7 – NY flerval git status -->
+    <div class="fraga ny-fraga">
+      <div class="fraga-rad">
+        <span class="fraga-nr">7.</span>
+        <span class="fraga-text">Vilket kommando visar vilka filer som ändrats men inte committas?</span>
+        <span class="poang">(1 p)</span>
+      </div>
+      <div class="alternativ">
+        <label><input type="radio" name="q7"> a) &nbsp;<code>git log</code></label>
+        <label><input type="radio" name="q7"> b) &nbsp;<code>git diff</code></label>
+        <label><input type="radio" name="q7"> c) &nbsp;<code>git status</code></label>
+        <label><input type="radio" name="q7"> d) &nbsp;<code>git show</code></label>
+      </div>
+    </div>
+
+    <!-- Q8 – NY sant/falskt -->
+    <div class="fraga ny-fraga">
+      <div class="fraga-rad">
+        <span class="fraga-nr">8.</span>
+        <span class="fraga-text">Sant eller falskt? Ringa in rätt svar.</span>
+        <span class="poang">(4 p, 1 p/rad)</span>
+      </div>
+      <table class="sf-tabell">
+        <tr>
+          <td>Man måste skriva <code>git commit</code> INNAN <code>git add</code>.</td>
+          <td class="sf-svar"><span class="cirkel"></span> S &nbsp; <span class="cirkel"></span> F</td>
+        </tr>
+        <tr>
+          <td>Man kan ha flera branches i samma repo.</td>
+          <td class="sf-svar"><span class="cirkel"></span> S &nbsp; <span class="cirkel"></span> F</td>
+        </tr>
+        <tr>
+          <td><code>git clone</code> laddar ned ett repo från GitHub.</td>
+          <td class="sf-svar"><span class="cirkel"></span> S &nbsp; <span class="cirkel"></span> F</td>
+        </tr>
+        <tr>
+          <td>Git och GitHub är exakt samma sak.</td>
+          <td class="sf-svar"><span class="cirkel"></span> S &nbsp; <span class="cirkel"></span> F</td>
+        </tr>
+      </table>
+    </div>
+
+  </div>
+</div><!-- /sida 1 -->
+
+
+<!-- ══════════ SIDA 2 – React & JS ══════════ -->
+<div class="page">
+
+  <div class="sektion">
+    <div class="sektion-titel">Del 2 – React &amp; JavaScript &nbsp;<span style="font-weight:normal;font-size:10pt">(28 p | Fråga 9–22)</span></div>
+
+    <!-- Q9 – OFÖRÄNDRAD: import -->
+    <div class="fraga">
+      <div class="fraga-rad">
+        <span class="fraga-nr">9.</span>
+        <span class="fraga-text">Vad gör nyckelordet <code>import</code>? Förklara vad raden nedan betyder.</span>
+        <span class="poang">(2 p, 1 p/del)</span>
+      </div>
+      <div class="kod">import Header from './components/Header';</div>
+      <div class="svar-linjer">
+        <div class="svar-linje"></div><div class="svar-linje"></div><div class="svar-linje"></div>
+      </div>
+    </div>
+
+    <!-- Q10 – OFÖRÄNDRAD: komponent -->
+    <div class="fraga">
+      <div class="fraga-rad">
+        <span class="fraga-nr">10.</span>
+        <span class="fraga-text">Vad är en <em>komponent</em> i React? Ge ett exempel på ett komponentnamn från projektet.</span>
+        <span class="poang">(2 p, 1 p/del)</span>
+      </div>
+      <div class="svar-linjer">
+        <div class="svar-linje"></div><div class="svar-linje"></div><div class="svar-linje"></div>
+      </div>
+    </div>
+
+    <!-- Q11 – OFÖRÄNDRAD: JSX -->
+    <div class="fraga">
+      <div class="fraga-rad">
+        <span class="fraga-nr">11.</span>
+        <span class="fraga-text">Vad är JSX? Varför skriver vi HTML-liknande kod inuti en JavaScript-funktion?</span>
+        <span class="poang">(2 p, 1 p/del)</span>
+      </div>
+      <div class="svar-linjer">
+        <div class="svar-linje"></div><div class="svar-linje"></div><div class="svar-linje"></div>
+      </div>
+    </div>
+
+    <!-- Q12 – OFÖRÄNDRAD: Hälsning-kod -->
+    <div class="fraga">
+      <div class="fraga-rad">
+        <span class="fraga-nr">12.</span>
+        <span class="fraga-text">Vad skrivs ut på skärmen om vi renderar <code>&lt;Hälsning namn="Anna" /&gt;</code>?</span>
+        <span class="poang">(1 p)</span>
+      </div>
+      <div class="kod">function Hälsning({ namn }) {
+  return &lt;h1&gt;Hej, {namn}!&lt;/h1&gt;;
+}</div>
+      <div class="svar-linjer"><div class="svar-linje"></div></div>
+    </div>
+
+    <!-- Q13 – OFÖRÄNDRAD: App.jsx -->
+    <div class="fraga">
+      <div class="fraga-rad">
+        <span class="fraga-nr">13.</span>
+        <span class="fraga-text">Titta på koden från <code>App.jsx</code>. Svara på a–c.</span>
+        <span class="poang">(3 p, 1 p/del)</span>
+      </div>
+      <div class="kod">function App() {
+  return (
+    &lt;BrowserRouter&gt;
+      &lt;Routes&gt;
+        &lt;Route path="/" element={&lt;Hem /&gt;} /&gt;
+        &lt;Route path="/om-mig" element={&lt;OmMig /&gt;} /&gt;
+        &lt;Route path="/produkter" element={&lt;Produkter /&gt;} /&gt;
+      &lt;/Routes&gt;
+    &lt;/BrowserRouter&gt;
+  );
+}</div>
+      <div style="margin-top:6px;">
+        <div style="font-size:10pt;margin-bottom:2px;">a) Vad är <code>App.jsx</code>:s roll i projektet?</div>
+        <div class="svar-linjer"><div class="svar-linje"></div><div class="svar-linje"></div></div>
+        <div style="font-size:10pt;margin:5px 0 2px;">b) Vad händer när användaren går till <code>/om-mig</code>?</div>
+        <div class="svar-linjer"><div class="svar-linje"></div></div>
+        <div style="font-size:10pt;margin:5px 0 2px;">c) Vad gör <code>BrowserRouter</code>?</div>
+        <div class="svar-linjer"><div class="svar-linje"></div><div class="svar-linje"></div></div>
+      </div>
+    </div>
+
+    <!-- Q14 – NY: para ihop React-begrepp -->
+    <div class="fraga ny-fraga">
+      <div class="fraga-rad">
+        <span class="fraga-nr">14.</span>
+        <span class="fraga-text">Para ihop React-begreppet med rätt beskrivning. Skriv rätt bokstav på linjen.</span>
+        <span class="poang">(4 p, 1 p/rad)</span>
+      </div>
+      <div class="para-ihop">
+        <div class="kolumn">
+          <div class="rad"><span class="rad-nr">1.</span> Komponent <span class="svar-ruta">&nbsp;&nbsp;&nbsp;</span></div>
+          <div class="rad"><span class="rad-nr">2.</span> Props <span class="svar-ruta">&nbsp;&nbsp;&nbsp;</span></div>
+          <div class="rad"><span class="rad-nr">3.</span> JSX <span class="svar-ruta">&nbsp;&nbsp;&nbsp;</span></div>
+          <div class="rad"><span class="rad-nr">4.</span> Route <span class="svar-ruta">&nbsp;&nbsp;&nbsp;</span></div>
+        </div>
+        <div class="kolumn">
+          <div class="rad">a) HTML-liknande syntax i JavaScript</div>
+          <div class="rad">b) Kopplar en URL till en komponent</div>
+          <div class="rad">c) En återanvändbar del av gränssnittet</div>
+          <div class="rad">d) Data som skickas från förälder till barn</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Q15 – NY: flerval export default -->
+    <div class="fraga ny-fraga">
+      <div class="fraga-rad">
+        <span class="fraga-nr">15.</span>
+        <span class="fraga-text">Vad returnerar en React-komponent?</span>
+        <span class="poang">(1 p)</span>
+      </div>
+      <div class="alternativ">
+        <label><input type="radio" name="q15"> a) &nbsp;En CSS-fil</label>
+        <label><input type="radio" name="q15"> b) &nbsp;JSX – HTML-liknande kod som visas på skärmen</label>
+        <label><input type="radio" name="q15"> c) &nbsp;Data från databasen</label>
+        <label><input type="radio" name="q15"> d) &nbsp;Ingenting, den uppdaterar bara state</label>
+      </div>
+    </div>
+
+    <!-- Q16 – NY: sant/falskt React -->
+    <div class="fraga ny-fraga">
+      <div class="fraga-rad">
+        <span class="fraga-nr">16.</span>
+        <span class="fraga-text">Sant eller falskt?</span>
+        <span class="poang">(4 p, 1 p/rad)</span>
+      </div>
+      <table class="sf-tabell">
+        <tr>
+          <td>En komponentfunktion i React måste börja med stor bokstav.</td>
+          <td class="sf-svar"><span class="cirkel"></span> S &nbsp; <span class="cirkel"></span> F</td>
+        </tr>
+        <tr>
+          <td>Man kan bara ha en komponent per fil.</td>
+          <td class="sf-svar"><span class="cirkel"></span> S &nbsp; <span class="cirkel"></span> F</td>
+        </tr>
+        <tr>
+          <td>Props kan ändras inifrån barnkomponenten.</td>
+          <td class="sf-svar"><span class="cirkel"></span> S &nbsp; <span class="cirkel"></span> F</td>
+        </tr>
+        <tr>
+          <td>React är ett JavaScript-bibliotek.</td>
+          <td class="sf-svar"><span class="cirkel"></span> S &nbsp; <span class="cirkel"></span> F</td>
+        </tr>
+      </table>
+    </div>
+
+    <!-- Q17 - NY: App.jsx roll -->
+    <div class="fraga ny-fraga">
+      <div class="fraga-rad">
+        <span class="fraga-nr">17.</span>
+        <span class="fraga-text">Vad gör filen <code>App.jsx</code> i ett React-projekt?</span>
+        <span class="poang">(1 p)</span>
+      </div>
+      <div class="svar-linjer"><div class="svar-linje"></div><div class="svar-linje"></div></div>
+    </div>
+
+    <!-- Q18 - NY: className -->
+    <div class="fraga ny-fraga">
+      <div class="fraga-rad">
+        <span class="fraga-nr">18.</span>
+        <span class="fraga-text">Vilket är rätt sätt att skriva en CSS-klass i JSX?</span>
+        <span class="poang">(1 p)</span>
+      </div>
+      <div class="alternativ">
+        <label><input type="radio" name="q18"> a) &nbsp;<code>class="rubrik"</code></label>
+        <label><input type="radio" name="q18"> b) &nbsp;<code>className="rubrik"</code></label>
+        <label><input type="radio" name="q18"> c) &nbsp;<code>cssClass="rubrik"</code></label>
+        <label><input type="radio" name="q18"> d) &nbsp;<code>styleClass="rubrik"</code></label>
+      </div>
+    </div>
+
+    <!-- Q19 - NY: komponentexempel -->
+    <div class="fraga ny-fraga">
+      <div class="fraga-rad">
+        <span class="fraga-nr">19.</span>
+        <span class="fraga-text">Vilket är ett exempel på en React-komponent?</span>
+        <span class="poang">(1 p)</span>
+      </div>
+      <div class="alternativ">
+        <label><input type="radio" name="q19"> a) &nbsp;<code>&lt;Header /&gt;</code></label>
+        <label><input type="radio" name="q19"> b) &nbsp;<code>&lt;div&gt;</code></label>
+        <label><input type="radio" name="q19"> c) &nbsp;<code>color: red;</code></label>
+        <label><input type="radio" name="q19"> d) &nbsp;<code>SELECT * FROM produkter;</code></label>
+      </div>
+    </div>
+
+    <!-- Q20 - NY: sant/falskt React -->
+    <div class="fraga ny-fraga">
+      <div class="fraga-rad">
+        <span class="fraga-nr">20.</span>
+        <span class="fraga-text">Sant eller falskt?</span>
+        <span class="poang">(4 p, 1 p/rad)</span>
+      </div>
+      <table class="sf-tabell">
+        <tr>
+          <td>En React-komponent kan återanvändas flera gånger.</td>
+          <td class="sf-svar"><span class="cirkel"></span> S &nbsp; <span class="cirkel"></span> F</td>
+        </tr>
+        <tr>
+          <td>Props skickas från barn till förälder.</td>
+          <td class="sf-svar"><span class="cirkel"></span> S &nbsp; <span class="cirkel"></span> F</td>
+        </tr>
+        <tr>
+          <td>JSX liknar HTML men skrivs i JavaScript.</td>
+          <td class="sf-svar"><span class="cirkel"></span> S &nbsp; <span class="cirkel"></span> F</td>
+        </tr>
+        <tr>
+          <td><code>useState</code> används för att spara värden som kan ändras.</td>
+          <td class="sf-svar"><span class="cirkel"></span> S &nbsp; <span class="cirkel"></span> F</td>
+        </tr>
+      </table>
+    </div>
+
+    <!-- Q21 - NY: import Footer -->
+    <div class="fraga ny-fraga">
+      <div class="fraga-rad">
+        <span class="fraga-nr">21.</span>
+        <span class="fraga-text">Vilken komponent importeras här?</span>
+        <span class="poang">(1 p)</span>
+      </div>
+      <div class="kod">import Footer from './components/Footer';</div>
+      <div class="svar-linjer"><div class="svar-linje"></div></div>
+    </div>
+
+    <!-- Q22 - NY: onClick -->
+    <div class="fraga ny-fraga">
+      <div class="fraga-rad">
+        <span class="fraga-nr">22.</span>
+        <span class="fraga-text">Vad händer när knappen klickas?</span>
+        <span class="poang">(1 p)</span>
+      </div>
+      <div class="kod">&lt;button onClick={handleClick}&gt;Klicka&lt;/button&gt;</div>
+      <div class="svar-linjer"><div class="svar-linje"></div><div class="svar-linje"></div></div>
+    </div>
+  </div>
+</div><!-- /sida 2 -->
+
+
+<!-- ══════════ SIDA 3 – CSS ══════════ -->
+<div class="page css-page">
+
+  <div class="sektion">
+    <div class="sektion-titel">Del 3 – CSS &nbsp;<span style="font-weight:normal;font-size:10pt">(28 p | Fråga 23–30)</span></div>
+
+    <!-- Q23 – OFÖRÄNDRAD: klass -->
+    <div class="fraga">
+      <div class="fraga-rad">
+        <span class="fraga-nr">23.</span>
+        <span class="fraga-text">Vad är en <em>klass</em> i CSS? Hur skriver man den i CSS-filen och hur kopplar man den till ett HTML-element?</span>
+        <span class="poang">(3 p, 1 p/del)</span>
+      </div>
+      <div class="svar-linjer">
+        <div class="svar-linje"></div><div class="svar-linje"></div><div class="svar-linje"></div>
+      </div>
+    </div>
+
+    <!-- Q24 – OFÖRÄNDRAD: margin/padding -->
+    <div class="fraga">
+      <div class="fraga-rad">
+        <span class="fraga-nr">24.</span>
+        <span class="fraga-text">Förklara skillnaden mellan <code>margin</code> och <code>padding</code>. Rita gärna ett diagram i rutan.</span>
+        <span class="poang">(3 p, 1 p/del)</span>
+      </div>
+      <div class="svar-linjer"><div class="svar-linje"></div><div class="svar-linje"></div></div>
+      <div class="rita-ruta"></div>
+    </div>
+
+    <!-- Q25 – OFÖRÄNDRAD: display flex (separat fråga) -->
+    <div class="fraga">
+      <div class="fraga-rad">
+        <span class="fraga-nr">25.</span>
+        <span class="fraga-text">Vad gör <code>display: flex</code>? Nämn ett exempel på när det är användbart.</span>
+        <span class="poang">(2 p, 1 p/del)</span>
+      </div>
+      <div class="svar-linjer">
+        <div class="svar-linje"></div><div class="svar-linje"></div><div class="svar-linje"></div>
+      </div>
+    </div>
+
+    <!-- Q26 – OFÖRÄNDRAD: matching CSS (med width, inte display:flex) -->
+    <div class="fraga">
+      <div class="fraga-rad">
+        <span class="fraga-nr">26.</span>
+        <span class="fraga-text">Para ihop CSS-egenskapen med rätt beskrivning.</span>
+        <span class="poang">(9 p, 1 p/rad)</span>
+      </div>
+      <div class="para-ihop">
+        <div class="kolumn">
+          <div class="rad"><span class="rad-nr">1.</span> <code>color</code> <span class="svar-ruta">&nbsp;&nbsp;&nbsp;</span></div>
+          <div class="rad"><span class="rad-nr">2.</span> <code>background-color</code> <span class="svar-ruta">&nbsp;&nbsp;&nbsp;</span></div>
+          <div class="rad"><span class="rad-nr">3.</span> <code>border</code> <span class="svar-ruta">&nbsp;&nbsp;&nbsp;</span></div>
+          <div class="rad"><span class="rad-nr">4.</span> <code>font-size</code> <span class="svar-ruta">&nbsp;&nbsp;&nbsp;</span></div>
+          <div class="rad"><span class="rad-nr">5.</span> <code>border-radius</code> <span class="svar-ruta">&nbsp;&nbsp;&nbsp;</span></div>
+          <div class="rad"><span class="rad-nr">6.</span> <code>width</code> <span class="svar-ruta">&nbsp;&nbsp;&nbsp;</span></div>
+          <div class="rad"><span class="rad-nr">7.</span> <code>box-shadow</code> <span class="svar-ruta">&nbsp;&nbsp;&nbsp;</span></div>
+          <div class="rad"><span class="rad-nr">8.</span> <code>:hover</code> <span class="svar-ruta">&nbsp;&nbsp;&nbsp;</span></div>
+          <div class="rad"><span class="rad-nr">9.</span> <code>font-family</code> <span class="svar-ruta">&nbsp;&nbsp;&nbsp;</span></div>
+        </div>
+        <div class="kolumn">
+          <div class="rad">a) Textens färg</div>
+          <div class="rad">b) Bakgrundsfärg</div>
+          <div class="rad">c) Ram runt elementet</div>
+          <div class="rad">d) Textstorlek</div>
+          <div class="rad">e) Rundade hörn</div>
+          <div class="rad">f) Bredd på elementet</div>
+          <div class="rad">g) Skugga runt elementet</div>
+          <div class="rad">h) Stil som gäller när muspekaren är över elementet</div>
+          <div class="rad">i) Vilket typsnitt texten använder</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Q27 – NY: flerval fetstil -->
+    <div class="fraga ny-fraga">
+      <div class="fraga-rad">
+        <span class="fraga-nr">27.</span>
+        <span class="fraga-text">Vilken CSS-egenskap gör texten fetstil?</span>
+        <span class="poang">(1 p)</span>
+      </div>
+      <div class="alternativ">
+        <label><input type="radio" name="q27"> a) &nbsp;<code>text-style: bold</code></label>
+        <label><input type="radio" name="q27"> b) &nbsp;<code>font-weight: bold</code></label>
+        <label><input type="radio" name="q27"> c) &nbsp;<code>font-bold: true</code></label>
+        <label><input type="radio" name="q27"> d) &nbsp;<code>text-weight: bold</code></label>
+      </div>
+    </div>
+
+    <!-- Q28 – NY: selektorer para ihop -->
+    <div class="fraga ny-fraga">
+      <div class="fraga-rad">
+        <span class="fraga-nr">28.</span>
+        <span class="fraga-text">Para ihop CSS-selektorn med vad den väljer.</span>
+        <span class="poang">(4 p, 1 p/rad)</span>
+      </div>
+      <div class="para-ihop">
+        <div class="kolumn">
+          <div class="rad"><span class="rad-nr">1.</span> <code>h1</code> <span class="svar-ruta">&nbsp;&nbsp;&nbsp;</span></div>
+          <div class="rad"><span class="rad-nr">2.</span> <code>.rubrik</code> <span class="svar-ruta">&nbsp;&nbsp;&nbsp;</span></div>
+          <div class="rad"><span class="rad-nr">3.</span> <code>#logo</code> <span class="svar-ruta">&nbsp;&nbsp;&nbsp;</span></div>
+          <div class="rad"><span class="rad-nr">4.</span> <code>*</code> <span class="svar-ruta">&nbsp;&nbsp;&nbsp;</span></div>
+        </div>
+        <div class="kolumn">
+          <div class="rad">a) Det enda elementet med detta id</div>
+          <div class="rad">b) Alla element på hela sidan</div>
+          <div class="rad">c) Alla element med klassen "rubrik"</div>
+          <div class="rad">d) Alla h1-element</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Q29 – NY: flerval färg och bakgrund -->
+    <div class="fraga ny-fraga">
+      <div class="fraga-rad">
+        <span class="fraga-nr">29.</span>
+        <span class="fraga-text">Vilka två CSS-regler ändrar bakgrundsfärg och textfärg? Kryssa i två rätta svar.</span>
+        <span class="poang">(2 p, 1 p/rätt svar)</span>
+      </div>
+      <div class="alternativ">
+        <label><input type="checkbox" name="q29"> a) &nbsp;<code>background-color: lightblue;</code></label>
+        <label><input type="checkbox" name="q29"> b) &nbsp;<code>color: red;</code></label>
+        <label><input type="checkbox" name="q29"> c) &nbsp;<code>font-size: red;</code></label>
+        <label><input type="checkbox" name="q29"> d) &nbsp;<code>border-color: text;</code></label>
+      </div>
+    </div>
+
+    <!-- Q30 – NY: sant/falskt CSS -->
+    <div class="fraga ny-fraga">
+      <div class="fraga-rad">
+        <span class="fraga-nr">30.</span>
+        <span class="fraga-text">Sant eller falskt?</span>
+        <span class="poang">(4 p, 1 p/rad)</span>
+      </div>
+      <table class="sf-tabell">
+        <tr>
+          <td><code>:hover</code> används för att styla ett element när muspekaren är över det.</td>
+          <td class="sf-svar"><span class="cirkel"></span> S &nbsp; <span class="cirkel"></span> F</td>
+        </tr>
+        <tr>
+          <td><code>box-shadow</code> kan skapa en skugga runt ett element.</td>
+          <td class="sf-svar"><span class="cirkel"></span> S &nbsp; <span class="cirkel"></span> F</td>
+        </tr>
+        <tr>
+          <td><code>background-color</code> ändrar textens färg.</td>
+          <td class="sf-svar"><span class="cirkel"></span> S &nbsp; <span class="cirkel"></span> F</td>
+        </tr>
+        <tr>
+          <td><code>color</code> ändrar textens färg.</td>
+          <td class="sf-svar"><span class="cirkel"></span> S &nbsp; <span class="cirkel"></span> F</td>
+        </tr>
+      </table>
+    </div>
+
+  </div>
+</div><!-- /sida 3 -->
+
+
+<!-- ══════════ SIDA 4 – useState ══════════ -->
+<div class="page">
+
+  <div class="sektion">
+    <div class="sektion-titel">Del 4 – useState &nbsp;<span style="font-weight:normal;font-size:10pt">(17 p | Fråga 31–38)</span></div>
+
+    <!-- Q31 – OFÖRÄNDRAD -->
+    <div class="fraga">
+      <div class="fraga-rad">
+        <span class="fraga-nr">31.</span>
+        <span class="fraga-text">Vad gör <code>useState</code>? Förklara med egna ord.</span>
+        <span class="poang">(2 p)</span>
+      </div>
+      <div class="svar-linjer">
+        <div class="svar-linje"></div><div class="svar-linje"></div><div class="svar-linje"></div>
+      </div>
+    </div>
+
+    <!-- Q32 – OFÖRÄNDRAD -->
+    <div class="fraga">
+      <div class="fraga-rad">
+        <span class="fraga-nr">32.</span>
+        <span class="fraga-text">Titta på raden nedan. Vad heter <em>statevariabeln</em>? Vad heter <em>uppdateringsfunktionen</em>? Vad är <em>startvärdet</em>?</span>
+        <span class="poang">(3 p, 1 p/del)</span>
+      </div>
+      <div class="kod">const [loading, setLoading] = useState(true);</div>
+      <div class="svar-linjer">
+        <div class="svar-linje"></div><div class="svar-linje"></div><div class="svar-linje"></div>
+      </div>
+    </div>
+
+    <!-- Q33 – OFÖRÄNDRAD -->
+    <div class="fraga">
+      <div class="fraga-rad">
+        <span class="fraga-nr">33.</span>
+        <span class="fraga-text">Nedan är kod från <code>Produkter.jsx</code>. Vad är startvärdet för <code>produkter</code>? Vad händer med sidan när <code>setProdukter(data)</code> anropas?</span>
+        <span class="poang">(2 p, 1 p/del)</span>
+      </div>
+      <div class="kod">const [produkter, setProdukter] = useState([]);</div>
+      <div class="svar-linjer">
+        <div class="svar-linje"></div><div class="svar-linje"></div><div class="svar-linje"></div>
+      </div>
+    </div>
+
+    <!-- Q34 – OFÖRÄNDRAD: flerval med kodexempel -->
+    <div class="fraga">
+      <div class="fraga-rad">
+        <span class="fraga-nr">34.</span>
+        <span class="fraga-text">Titta på koden. Vad händer när man klickar på knappen?</span>
+        <span class="poang">(2 p)</span>
+      </div>
+      <div class="kod">const [count, setCount] = useState(0);
+
+function handleClick() {
+  setCount(count + 1);
+}
+
+return &lt;button onClick={handleClick}&gt;Klick: {count}&lt;/button&gt;;</div>
+      <div class="alternativ">
+        <label><input type="radio" name="q34"> a) &nbsp;Ingenting – state kan inte ändras</label>
+        <label><input type="radio" name="q34"> b) &nbsp;<code>count</code> ökar med 1 och knappen uppdateras på skärmen</label>
+        <label><input type="radio" name="q34"> c) &nbsp;Sidan laddas om helt från servern</label>
+        <label><input type="radio" name="q34"> d) &nbsp;<code>count</code> återställs till 0</label>
+      </div>
+    </div>
+
+    <!-- Q35 – NY: flerval vad returnerar useState -->
+    <div class="fraga ny-fraga">
+      <div class="fraga-rad">
+        <span class="fraga-nr">35.</span>
+        <span class="fraga-text">Vad returnerar <code>useState()</code>?</span>
+        <span class="poang">(1 p)</span>
+      </div>
+      <div class="alternativ">
+        <label><input type="radio" name="q35"> a) &nbsp;Bara startvärdet</label>
+        <label><input type="radio" name="q35"> b) &nbsp;En array med statevariabeln och en uppdateringsfunktion</label>
+        <label><input type="radio" name="q35"> c) &nbsp;Ett objekt med <code>value</code> och <code>setValue</code></label>
+        <label><input type="radio" name="q35"> d) &nbsp;Ingenting – det är bara en inställning</label>
+      </div>
+    </div>
+
+    <!-- Q36 – NY: sant/falskt useState -->
+    <div class="fraga ny-fraga">
+      <div class="fraga-rad">
+        <span class="fraga-nr">36.</span>
+        <span class="fraga-text">Sant eller falskt?</span>
+        <span class="poang">(4 p, 1 p/rad)</span>
+      </div>
+      <table class="sf-tabell">
+        <tr>
+          <td>Man kan bara ha ett <code>useState</code> per komponent.</td>
+          <td class="sf-svar"><span class="cirkel"></span> S &nbsp; <span class="cirkel"></span> F</td>
+        </tr>
+        <tr>
+          <td><code>useState</code> är en hook.</td>
+          <td class="sf-svar"><span class="cirkel"></span> S &nbsp; <span class="cirkel"></span> F</td>
+        </tr>
+        <tr>
+          <td>Om state ändras renderas komponenten om automatiskt.</td>
+          <td class="sf-svar"><span class="cirkel"></span> S &nbsp; <span class="cirkel"></span> F</td>
+        </tr>
+        <tr>
+          <td>Man kan skriva <code>count = 5</code> direkt för att ändra state.</td>
+          <td class="sf-svar"><span class="cirkel"></span> S &nbsp; <span class="cirkel"></span> F</td>
+        </tr>
+      </table>
+    </div>
+
+    <!-- Q37 – NY: vanlig variabel vs state -->
+    <div class="fraga ny-fraga">
+      <div class="fraga-rad">
+        <span class="fraga-nr">37.</span>
+        <span class="fraga-text">Vad händer om man använder en vanlig variabel (<code>let count = 0</code>) istället för <code>useState</code>? Varför fungerar det inte?</span>
+        <span class="poang">(2 p, 1 p/del)</span>
+      </div>
+      <div class="svar-linjer"><div class="svar-linje"></div><div class="svar-linje"></div></div>
+    </div>
+
+    <!-- Q38 – NY: flerval rätt sätt att ändra state -->
+    <div class="fraga ny-fraga">
+      <div class="fraga-rad">
+        <span class="fraga-nr">38.</span>
+        <span class="fraga-text">Vilket är rätt sätt att öka <code>count</code> med 1?</span>
+        <span class="poang">(1 p)</span>
+      </div>
+      <div class="alternativ">
+        <label><input type="radio" name="q38"> a) &nbsp;<code>count = count + 1</code></label>
+        <label><input type="radio" name="q38"> b) &nbsp;<code>count++</code></label>
+        <label><input type="radio" name="q38"> c) &nbsp;<code>setCount(count + 1)</code></label>
+        <label><input type="radio" name="q38"> d) &nbsp;<code>useState(count + 1)</code></label>
+      </div>
+    </div>
+
+  </div>
+</div><!-- /sida 4 -->
+
+
+<!-- ══════════ SIDA 5 – SQL & Projektet ══════════ -->
+<div class="page">
+
+  <div class="sektion">
+    <div class="sektion-titel">Del 5 – SQL &amp; Projektet &nbsp;<span style="font-weight:normal;font-size:10pt">(18 p | Fråga 39–46)</span></div>
+    <div style="font-size:9pt;color:#555;margin:-7px 0 9px 13px;">Projektet använder SQLite + Express. Förklara vad varje SQL-kommando gör.</div>
+
+    <!-- Q39 – OFÖRÄNDRAD: CREATE TABLE -->
+    <div class="fraga">
+      <div class="fraga-rad">
+        <span class="fraga-nr">39.</span>
+        <span class="fraga-text">Vad gör SQL-kommandot nedan?</span>
+        <span class="poang">(1 p)</span>
+      </div>
+      <div class="kod">CREATE TABLE produkter (
+  id INTEGER PRIMARY KEY,
+  namn TEXT,
+  pris REAL
+);</div>
+      <div class="svar-linjer"><div class="svar-linje"></div><div class="svar-linje"></div></div>
+    </div>
+
+    <!-- Q40 – OFÖRÄNDRAD: INSERT -->
+    <div class="fraga">
+      <div class="fraga-rad">
+        <span class="fraga-nr">40.</span>
+        <span class="fraga-text">Vad gör SQL-kommandot nedan?</span>
+        <span class="poang">(1 p)</span>
+      </div>
+      <div class="kod">INSERT INTO produkter (namn, pris) VALUES ('Cykel', 3500);</div>
+      <div class="svar-linjer"><div class="svar-linje"></div><div class="svar-linje"></div></div>
+    </div>
+
+    <!-- Q41 – OFÖRÄNDRAD: UPDATE -->
+    <div class="fraga">
+      <div class="fraga-rad">
+        <span class="fraga-nr">41.</span>
+        <span class="fraga-text">Vad gör SQL-kommandot nedan? Vad hade hänt om vi glömt <code>WHERE id = 1</code>?</span>
+        <span class="poang">(2 p, 1 p/del)</span>
+      </div>
+      <div class="kod">UPDATE produkter SET pris = 2999 WHERE id = 1;</div>
+      <div class="svar-linjer"><div class="svar-linje"></div><div class="svar-linje"></div></div>
+    </div>
+
+    <!-- Q42 – OFÖRÄNDRAD: SELECT -->
+    <div class="fraga">
+      <div class="fraga-rad">
+        <span class="fraga-nr">42.</span>
+        <span class="fraga-text">Vad gör SQL-kommandot nedan? Var syns resultatet i projektet?</span>
+        <span class="poang">(2 p, 1 p/del)</span>
+      </div>
+      <div class="kod">SELECT * FROM produkter;</div>
+      <div class="svar-linjer"><div class="svar-linje"></div><div class="svar-linje"></div></div>
+    </div>
+
+    <!-- Q43 – NY: para ihop SQL-kommandon -->
+    <div class="fraga ny-fraga">
+      <div class="fraga-rad">
+        <span class="fraga-nr">43.</span>
+        <span class="fraga-text">Para ihop SQL-kommandot med vad det gör.</span>
+        <span class="poang">(4 p, 1 p/rad)</span>
+      </div>
+      <div class="para-ihop">
+        <div class="kolumn">
+          <div class="rad"><span class="rad-nr">1.</span> <code>SELECT</code> <span class="svar-ruta">&nbsp;&nbsp;&nbsp;</span></div>
+          <div class="rad"><span class="rad-nr">2.</span> <code>INSERT INTO</code> <span class="svar-ruta">&nbsp;&nbsp;&nbsp;</span></div>
+          <div class="rad"><span class="rad-nr">3.</span> <code>UPDATE</code> <span class="svar-ruta">&nbsp;&nbsp;&nbsp;</span></div>
+          <div class="rad"><span class="rad-nr">4.</span> <code>DELETE</code> <span class="svar-ruta">&nbsp;&nbsp;&nbsp;</span></div>
+        </div>
+        <div class="kolumn">
+          <div class="rad">a) Lägger till en ny rad</div>
+          <div class="rad">b) Tar bort en eller flera rader</div>
+          <div class="rad">c) Ändrar data i befintliga rader</div>
+          <div class="rad">d) Hämtar data från tabellen</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Q44 – NY: flerval id -->
+    <div class="fraga ny-fraga">
+      <div class="fraga-rad">
+        <span class="fraga-nr">44.</span>
+        <span class="fraga-text">Varför är det bra att varje produkt i tabellen har ett eget <code>id</code>? Kryssa i två rätta svar.</span>
+        <span class="poang">(2 p, 1 p/rätt svar)</span>
+      </div>
+      <div class="alternativ">
+        <label><input type="checkbox" name="q44"> a) &nbsp;För att kunna identifiera en specifik produkt i tabellen</label>
+        <label><input type="checkbox" name="q44"> b) &nbsp;För att lättare kunna ändra eller ta bort rätt produkt</label>
+        <label><input type="checkbox" name="q44"> c) &nbsp;För att produkten automatiskt ska få ett högre pris</label>
+        <label><input type="checkbox" name="q44"> d) &nbsp;För att CSS ska kunna styla produkten i databasen</label>
+      </div>
+    </div>
+
+    <!-- Q45 – NY: sant/falskt SQL -->
+    <div class="fraga ny-fraga">
+      <div class="fraga-rad">
+        <span class="fraga-nr">45.</span>
+        <span class="fraga-text">Sant eller falskt?</span>
+        <span class="poang">(4 p, 1 p/rad)</span>
+      </div>
+      <table class="sf-tabell">
+        <tr>
+          <td>SQL står för <em>Structured Query Language</em>.</td>
+          <td class="sf-svar"><span class="cirkel"></span> S &nbsp; <span class="cirkel"></span> F</td>
+        </tr>
+        <tr>
+          <td><code>SELECT *</code> hämtar bara den första raden i tabellen.</td>
+          <td class="sf-svar"><span class="cirkel"></span> S &nbsp; <span class="cirkel"></span> F</td>
+        </tr>
+        <tr>
+          <td>Man kan ha flera tabeller i en och samma databas.</td>
+          <td class="sf-svar"><span class="cirkel"></span> S &nbsp; <span class="cirkel"></span> F</td>
+        </tr>
+        <tr>
+          <td><code>INSERT</code> lägger till en ny kolumn i tabellen.</td>
+          <td class="sf-svar"><span class="cirkel"></span> S &nbsp; <span class="cirkel"></span> F</td>
+        </tr>
+      </table>
+    </div>
+
+    <!-- Q46 – NY: Express-servern -->
+    <div class="fraga ny-fraga">
+      <div class="fraga-rad">
+        <span class="fraga-nr">46.</span>
+        <span class="fraga-text">Vad gör Express-servern (<code>server.js</code>) i projektet? Varför behöver vi den?</span>
+        <span class="poang">(2 p, 1 p/del)</span>
+      </div>
+      <div class="svar-linjer"><div class="svar-linje"></div><div class="svar-linje"></div></div>
+    </div>
+
+  </div>
+
+  <!-- POÄNGBOX -->
+  <hr class="sep" />
+  <div class="poang-box">
+    <table>
+      <tr>
+        <th>Del</th>
+        <th>Ämne</th>
+        <th>Frågor</th>
+        <th>Max</th>
+        <th>Poäng</th>
+      </tr>
+      <tr><td>Del 1</td><td>GitHub</td><td>1–8</td><td>16 p</td><td></td></tr>
+      <tr><td>Del 2</td><td>React &amp; JavaScript</td><td>9–22</td><td>28 p</td><td></td></tr>
+      <tr><td>Del 3</td><td>CSS</td><td>23–30</td><td>28 p</td><td></td></tr>
+      <tr><td>Del 4</td><td>useState</td><td>31–38</td><td>17 p</td><td></td></tr>
+      <tr><td>Del 5</td><td>SQL &amp; Projektet</td><td>39–46</td><td>18 p</td><td></td></tr>
+      <tr>
+        <td colspan="3"><strong>Totalt</strong></td>
+        <td><strong>107 p</strong></td>
+        <td></td>
+      </tr>
+      <tr class="betyg-rad">
+        <td colspan="5">E: 54–64 p &nbsp;&nbsp; D: 65–74 p &nbsp;&nbsp; C: 75–84 p &nbsp;&nbsp; B: 85–94 p &nbsp;&nbsp; A: 95–107 p</td>
+      </tr>
+    </table>
+  </div>
+
+</div><!-- /sida 5 -->
+
+</body>
+</html>

@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Genomförande – Express & React</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap');
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #f4f6f8;
+      color: #1a1a2e;
+      padding: 40px 24px;
+    }
+
+    .sida {
+      max-width: 820px;
+      margin: 0 auto;
+      background: #fff;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 4px 32px rgba(0,0,0,0.08);
+    }
+
+    /* ── Hero ── */
+    .hero {
+      background: linear-gradient(135deg, #021024 0%, #052659 60%, #0a3a6e 100%);
+      padding: 48px 48px 40px;
+    }
+
+    .hero-tag {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #7DA0CA;
+      margin-bottom: 10px;
+    }
+
+    .hero h1 {
+      font-size: 2.1rem;
+      font-weight: 800;
+      color: #fff;
+      margin-bottom: 12px;
+      line-height: 1.2;
+    }
+
+    .hero-ingress {
+      color: #C1E8FF;
+      font-size: 0.95rem;
+      line-height: 1.7;
+      max-width: 580px;
+      margin-bottom: 24px;
+    }
+
+    .badges {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.18);
+      color: #C1E8FF;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 5px 14px;
+      border-radius: 999px;
+    }
+
+    .badge.klar {
+      background: rgba(13,148,136,0.25);
+      border-color: rgba(13,148,136,0.5);
+      color: #5eead4;
+    }
+
+    /* ── Innehåll ── */
+    .innehall {
+      padding: 40px 48px 56px;
+      display: flex;
+      flex-direction: column;
+      gap: 48px;
+    }
+
+    /* ── Sektion ── */
+    .sektion-rubrik {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: #1a1a2e;
+      margin-bottom: 4px;
+    }
+
+    .sektion-rubrik::after {
+      content: '';
+      display: block;
+      width: 36px;
+      height: 3px;
+      border-radius: 2px;
+      margin-top: 8px;
+    }
+
+    .rubrik-bla::after  { background: linear-gradient(90deg, #3a7d9e, #5483B3); }
+    .rubrik-oran::after { background: linear-gradient(90deg, #b45309, #d97706); }
+
+    .sektion-beskr {
+      font-size: 0.87rem;
+      color: #475569;
+      line-height: 1.65;
+      margin-top: 10px;
+      margin-bottom: 20px;
+    }
+
+    /* ── Steg ── */
+    .steg {
+      display: flex;
+      gap: 18px;
+      align-items: flex-start;
+      margin-bottom: 20px;
+    }
+
+    .steg-nr {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      color: #fff;
+      font-size: 0.8rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .steg-innehall { flex: 1; }
+
+    .steg-titel {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: #1a1a2e;
+      margin-bottom: 6px;
+    }
+
+    .steg-text {
+      font-size: 0.86rem;
+      color: #475569;
+      line-height: 1.65;
+      margin-bottom: 10px;
+    }
+
+    .inline-kod {
+      background: #eaf1f8;
+      color: #052659;
+      font-family: 'Consolas', 'Monaco', monospace;
+      font-size: 0.81rem;
+      padding: 2px 7px;
+      border-radius: 4px;
+      border: 1px solid #c8d6e3;
+    }
+
+    .kod-block {
+      background: #0f172a;
+      border-radius: 8px;
+      padding: 14px 16px;
+      font-family: 'Consolas', 'Monaco', monospace;
+      font-size: 0.77rem;
+      color: #e2e8f0;
+      line-height: 1.7;
+      overflow-x: auto;
+      white-space: pre;
+    }
+
+    .kod-etikett {
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #7DA0CA;
+      margin-bottom: 6px;
+    }
+
+    /* ── Info-ruta ── */
+    .info-ruta {
+      display: flex;
+      gap: 12px;
+      background: #eaf1f8;
+      border: 1px solid #c8d6e3;
+      border-radius: 10px;
+      padding: 14px 16px;
+      font-size: 0.85rem;
+      color: #1a1a2e;
+      line-height: 1.6;
+      margin-bottom: 20px;
+    }
+
+    .info-ruta svg { flex-shrink: 0; margin-top: 2px; color: #5483B3; }
+
+    /* ── Routes-tabell ── */
+    .routes-tabell {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.83rem;
+      margin-bottom: 20px;
+    }
+
+    .routes-tabell th {
+      background: #f0f4f8;
+      color: #1a1a2e;
+      font-weight: 700;
+      padding: 9px 14px;
+      text-align: left;
+      border: 1px solid #e0e6ed;
+    }
+
+    .routes-tabell td {
+      padding: 9px 14px;
+      border: 1px solid #e0e6ed;
+      color: #334155;
+    }
+
+    .metod {
+      display: inline-block;
+      font-family: 'Consolas', 'Monaco', monospace;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 4px;
+    }
+
+    .get  { background: #d1fae5; color: #065f46; }
+    .post { background: #dbeafe; color: #1e40af; }
+
+    /* ── Divider ── */
+    .divider {
+      height: 1px;
+      background: #e0e6ed;
+      margin: 8px 0 0;
+    }
+
+    /* ── Nästa steg ── */
+    .nasta-box {
+      background: #eaf1f8;
+      border: 1px solid #c8d6e3;
+      border-radius: 12px;
+      padding: 24px 28px;
+    }
+
+    .nasta-rubrik {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #052659;
+      margin-bottom: 14px;
+    }
+
+    .nasta-lista {
+      list-style: none;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .nasta-lista li {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.87rem;
+      color: #334155;
+    }
+
+    .nasta-nr {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: #be185d;
+      color: #fff;
+      font-size: 0.7rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    @media print {
+      body { background: #fff; padding: 0; }
+      .sida { box-shadow: none; border-radius: 0; }
+      .steg { break-inside: avoid; page-break-inside: avoid; }
+      .steg-innehall { break-inside: avoid; page-break-inside: avoid; }
+      .kod-block { font-size: 0.65rem; white-space: pre; overflow: hidden; break-inside: avoid; page-break-inside: avoid; }
+      .nasta-box { break-inside: avoid; page-break-inside: avoid; }
+      .info-ruta { break-inside: avoid; page-break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+<div class="sida">
+
+  <div class="hero">
+    <p class="hero-tag">Genomförande &middot; Modul 4 &amp; 5</p>
+    <h1>Express-server &amp; React koppling</h1>
+    <p class="hero-ingress">
+      Vi bygger en server med GET och POST-routes som pratar med databasen,
+      sedan hämtar vi datan från React med fetch och visar den på skärmen.
+    </p>
+    <div class="badges">
+      <span class="badge klar">✓ Modul 3 klar</span>
+      <span class="badge">Modul 4 — Express routes</span>
+      <span class="badge">Modul 5 — React + fetch</span>
+      <span class="badge">~75 min</span>
+    </div>
+  </div>
+
+  <div class="innehall">
+
+    <!-- MODUL 4 -->
+    <div>
+      <p class="sektion-rubrik rubrik-bla">Modul 4 · Express-server med GET och POST</p>
+      <p class="sektion-beskr">
+        Vi skapar <span class="inline-kod">server.js</span> i backend-mappen och lägger till två routes:
+        en för att hämta alla elever och en för att lägga till en ny elev.
+      </p>
+
+      <div class="steg">
+        <span class="steg-nr" style="background:#3a7d9e">1</span>
+        <div class="steg-innehall">
+          <p class="steg-titel">Installera Express och cors</p>
+          <p class="steg-text">
+            <span class="inline-kod">express</span> är servern.
+            <span class="inline-kod">cors</span> behövs för att React (port 5173) ska få prata med Express (port 3001).
+          </p>
+          <div class="kod-block">npm install express cors</div>
+        </div>
+      </div>
+
+      <div class="steg">
+        <span class="steg-nr" style="background:#3a7d9e">2</span>
+        <div class="steg-innehall">
+          <p class="steg-titel">Skapa server.js</p>
+          <p class="steg-text">
+            Filen startar servern, kopplar till databasen och definierar routes.
+          </p>
+          <p class="kod-etikett">backend/server.js</p>
+          <div class="kod-block">const express  = require('express')
+const cors     = require('cors')
+const Database = require('better-sqlite3')
+
+const app = express()
+const db  = new Database('skola.db')
+
+app.use(cors())
+app.use(express.json())
+
+// GET — hämta alla elever
+app.get('/elever', (req, res) => {
+  const elever = db.prepare('SELECT * FROM elever').all()
+  res.json(elever)
+})
+
+// POST — lägg till en elev
+app.post('/elever', (req, res) => {
+  const { namn, klass } = req.body
+  const result = db.prepare(
+    'INSERT INTO elever (namn, klass) VALUES (?, ?)'
+  ).run(namn, klass)
+  res.json({ id: result.lastInsertRowid })
+})
+
+app.listen(3001, () => {
+  console.log('Server igång på http://localhost:3001')
+})</div>
+        </div>
+      </div>
+
+      <div class="steg">
+        <span class="steg-nr" style="background:#3a7d9e">3</span>
+        <div class="steg-innehall">
+          <p class="steg-titel">Starta servern och testa</p>
+          <div class="kod-block">node server.js</div>
+          <p class="steg-text" style="margin-top:10px">
+            Öppna webbläsaren på <span class="inline-kod">http://localhost:3001/elever</span> — du ska se eleverna som JSON.
+          </p>
+        </div>
+      </div>
+
+      <table class="routes-tabell">
+        <thead>
+          <tr>
+            <th>Metod</th>
+            <th>URL</th>
+            <th>Vad den gör</th>
+            <th>Svar</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="metod get">GET</span></td>
+            <td><span class="inline-kod">/elever</span></td>
+            <td>Hämtar alla elever från databasen</td>
+            <td>Array med elever (JSON)</td>
+          </tr>
+          <tr>
+            <td><span class="metod post">POST</span></td>
+            <td><span class="inline-kod">/elever</span></td>
+            <td>Lägger till en ny elev</td>
+            <td>Det nya id:t (JSON)</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- MODUL 5 -->
+    <div>
+      <p class="sektion-rubrik rubrik-oran">Modul 5 · Koppla React till backend</p>
+      <p class="sektion-beskr">
+        Nu byter vi till React-projektet. Vi hämtar eleverna med
+        <span class="inline-kod">useEffect</span> och <span class="inline-kod">fetch</span>,
+        och lägger till ett formulär som skickar data med POST.
+      </p>
+
+      <div class="info-ruta">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="17" height="17">
+          <circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>
+        </svg>
+        <span>
+          <strong>Viktigt:</strong> Ha två terminaler öppna — en för
+          <span class="inline-kod">node server.js</span> (backend) och en för
+          <span class="inline-kod">npm run dev</span> (React).
+        </span>
+      </div>
+
+      <div class="steg">
+        <span class="steg-nr" style="background:#b45309">1</span>
+        <div class="steg-innehall">
+          <p class="steg-titel">Skapa ElevLista.jsx — hämta data med useEffect</p>
+          <p class="steg-text">
+            <span class="inline-kod">useEffect</span> körs när komponenten laddas.
+            Vi anropar backend och sparar svaret i state med <span class="inline-kod">useState</span>.
+          </p>
+          <p class="kod-etikett">src/components/ElevLista.jsx</p>
+          <div class="kod-block">import { useState, useEffect } from 'react'
+
+function ElevLista() {
+  const [elever, setElever] = useState([])
+
+  useEffect(() => {
+    fetch('http://localhost:3001/elever')
+      .then(res => res.json())
+      .then(data => setElever(data))
+  }, [])
+
+  return (
+    &lt;ul&gt;
+      {elever.map(e => (
+        &lt;li key={e.id}&gt;{e.namn} — {e.klass}&lt;/li&gt;
+      ))}
+    &lt;/ul&gt;
+  )
+}
+
+export default ElevLista</div>
+        </div>
+      </div>
+
+      <div class="steg">
+        <span class="steg-nr" style="background:#b45309">2</span>
+        <div class="steg-innehall">
+          <p class="steg-titel">Lägg till ett formulär — skicka data med POST</p>
+          <p class="steg-text">
+            När formuläret skickas anropar vi backend med POST och uppdaterar listan direkt.
+          </p>
+          <p class="kod-etikett">Lägg till i ElevLista.jsx</p>
+          <div class="kod-block">const [namn, setNamn]   = useState('')
+const [klass, setKlass] = useState('')
+
+function laggTillElev(e) {
+  e.preventDefault()
+  fetch('http://localhost:3001/elever', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ namn, klass })
+  })
+    .then(res => res.json())
+    .then(() => {
+      // Uppdatera listan
+      fetch('http://localhost:3001/elever')
+        .then(res => res.json())
+        .then(data => setElever(data))
+      setNamn('')
+      setKlass('')
+    })
+}
+
+// I return():
+&lt;form onSubmit={laggTillElev}&gt;
+  &lt;input value={namn}  onChange={e => setNamn(e.target.value)}  placeholder="Namn" /&gt;
+  &lt;input value={klass} onChange={e => setKlass(e.target.value)} placeholder="Klass" /&gt;
+  &lt;button type="submit"&gt;Lägg till&lt;/button&gt;
+&lt;/form&gt;</div>
+        </div>
+      </div>
+
+      <div class="steg">
+        <span class="steg-nr" style="background:#b45309">3</span>
+        <div class="steg-innehall">
+          <p class="steg-titel">Använd komponenten i App.jsx</p>
+          <div class="kod-block">import ElevLista from './components/ElevLista'
+
+function App() {
+  return (
+    &lt;div&gt;
+      &lt;h1&gt;Elevregister&lt;/h1&gt;
+      &lt;ElevLista /&gt;
+    &lt;/div&gt;
+  )
+}</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Nästa steg -->
+    <div class="nasta-box">
+      <p class="nasta-rubrik">Sista steget kvar</p>
+      <ul class="nasta-lista">
+        <li>
+          <span class="nasta-nr">6</span>
+          Mini-projekt: Bygg ett komplett elevregister med lägg till, visa och ta bort
+        </li>
+      </ul>
+    </div>
+
+  </div>
+</div>
+</body>
+</html>

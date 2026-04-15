@@ -1,0 +1,902 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lektion – Admin-panel för produkter</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap');
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #f4f6f8;
+      color: #1a1a2e;
+      padding: 40px 24px;
+    }
+
+    .sida {
+      max-width: 820px;
+      margin: 0 auto;
+      background: #fff;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 4px 32px rgba(0,0,0,0.08);
+    }
+
+    /* ── Hero ── */
+    .hero {
+      background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 60%, #312e81 100%);
+      padding: 48px 48px 40px;
+    }
+
+    .hero-tag {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #a5b4fc;
+      margin-bottom: 10px;
+    }
+
+    .hero h1 {
+      font-size: 2.1rem;
+      font-weight: 800;
+      color: #fff;
+      margin-bottom: 12px;
+      line-height: 1.2;
+    }
+
+    .hero-ingress {
+      color: #c7d2fe;
+      font-size: 0.95rem;
+      line-height: 1.7;
+      max-width: 580px;
+      margin-bottom: 24px;
+    }
+
+    .badges {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.18);
+      color: #c7d2fe;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 5px 14px;
+      border-radius: 999px;
+    }
+
+    /* ── Innehåll ── */
+    .innehall {
+      padding: 40px 48px 56px;
+      display: flex;
+      flex-direction: column;
+      gap: 40px;
+    }
+
+    /* ── Flöde ── */
+    .flode {
+      background: #f0f0ff;
+      border: 1px solid #c7d2fe;
+      border-radius: 12px;
+      padding: 24px 28px;
+    }
+
+    .flode-rubrik {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #4338ca;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: 16px;
+    }
+
+    .flode-rad {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .flode-steg {
+      background: #fff;
+      border: 1px solid #c7d2fe;
+      border-radius: 8px;
+      padding: 10px 16px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #1a1a2e;
+      text-align: center;
+    }
+
+    .flode-pil {
+      font-size: 1.2rem;
+      color: #6366f1;
+      font-weight: 700;
+    }
+
+    /* ── Förberedelse ── */
+    .forbered {
+      background: #f0fdf4;
+      border: 1px solid #86efac;
+      border-radius: 12px;
+      padding: 24px 28px;
+    }
+
+    .forbered-rubrik {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #16a34a;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: 16px;
+    }
+
+    .forbered-steg {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .forbered-rad {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      font-size: 0.88rem;
+      color: #1a1a2e;
+      line-height: 1.5;
+    }
+
+    .forbered-nr {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: #16a34a;
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    /* ── Mappstruktur ── */
+    .mappstruktur {
+      background: #0f172a;
+      border-radius: 10px;
+      padding: 18px 20px;
+      font-family: 'Consolas', 'Monaco', monospace;
+      font-size: 0.8rem;
+      line-height: 1.9;
+      color: #e2e8f0;
+    }
+
+    .mapp-rot  { color: #e2e8f0; font-weight: 700; }
+    .mapp-dir  { color: #7dd3fc; font-weight: 700; }
+    .mapp-fil  { color: #e2e8f0; }
+    .mapp-ny   { color: #86efac; font-weight: 700; }
+    .mapp-komm { color: #6b7280; font-style: italic; }
+
+    /* ── Steg-rubrik ── */
+    .steg-rubrik {
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: #1a1a2e;
+      margin-bottom: 4px;
+    }
+
+    .steg-rubrik::after {
+      content: '';
+      display: block;
+      width: 36px;
+      height: 3px;
+      background: linear-gradient(90deg, #6366f1, #a855f7);
+      border-radius: 2px;
+      margin-top: 8px;
+    }
+
+    /* ── Steg-block ── */
+    .steg {
+      border: 1px solid #e0e6ed;
+      border-radius: 12px;
+      overflow: hidden;
+      margin-top: 14px;
+    }
+
+    .steg-header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 16px 20px;
+      background: #f8fafc;
+      border-bottom: 1px solid #e0e6ed;
+    }
+
+    .steg-nr {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      color: #fff;
+      font-size: 0.75rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .steg-meta { flex: 1; }
+
+    .steg-etikett {
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #7DA0CA;
+      margin-bottom: 2px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .steg-titel {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: #1a1a2e;
+    }
+
+    .steg-body { padding: 16px 20px; }
+
+    /* ── Fil-badge ── */
+    .fil-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      padding: 4px 10px;
+      font-family: 'Consolas', monospace;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #334155;
+      margin-bottom: 12px;
+    }
+
+    /* ── Förklaring ── */
+    .forklaring {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      background: #eef2ff;
+      border: 1px solid #c7d2fe;
+      border-radius: 7px;
+      padding: 9px 13px;
+      font-size: 0.83rem;
+      color: #1a1a2e;
+      margin-bottom: 14px;
+      line-height: 1.5;
+    }
+
+    .forklaring-ikon { flex-shrink: 0; margin-top: 1px; color: #6366f1; }
+
+    /* ── Punkt-lista ── */
+    .punkt-lista {
+      list-style: none;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      margin-bottom: 14px;
+    }
+
+    .punkt-lista li {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      font-size: 0.87rem;
+      color: #334155;
+      line-height: 1.5;
+    }
+
+    .hak {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 0.7rem;
+      color: #fff;
+      margin-top: 1px;
+    }
+
+    /* ── Kod-block ── */
+    .kod-label {
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: #94a3b8;
+      margin-bottom: 6px;
+    }
+
+    .kod-block {
+      background: #0f172a;
+      border-radius: 8px;
+      padding: 14px 16px;
+      font-family: 'Consolas', 'Monaco', monospace;
+      font-size: 0.77rem;
+      color: #e2e8f0;
+      line-height: 1.65;
+      overflow-x: auto;
+      white-space: pre;
+    }
+
+    /* JS-syntax */
+    .js-kw  { color: #c084fc; }
+    .js-str { color: #fca5a5; }
+    .js-kom { color: #a3e635; font-style: italic; }
+    .js-fn  { color: #7dd3fc; }
+    .js-num { color: #fdba74; }
+
+    /* ── Tips-ruta ── */
+    .tips {
+      background: #fefce8;
+      border: 1px solid #fde047;
+      border-radius: 8px;
+      padding: 10px 14px;
+      font-size: 0.83rem;
+      color: #713f12;
+      margin-top: 12px;
+      line-height: 1.5;
+    }
+
+    /* ── App.jsx-hint ── */
+    .apphint {
+      background: #fffbeb;
+      border: 2px solid #fbbf24;
+      border-radius: 12px;
+      padding: 24px 28px;
+    }
+
+    .apphint-rubrik {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #92400e;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: 6px;
+    }
+
+    .apphint-under {
+      font-size: 0.88rem;
+      color: #78350f;
+      margin-bottom: 16px;
+      line-height: 1.5;
+    }
+
+    /* ── Metod-etikett ── */
+    .metod-etikett {
+      display: inline-block;
+      font-size: 0.68rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 2px 8px;
+      border-radius: 4px;
+    }
+
+    /* ── Konceptruta ── */
+    .koncept-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .koncept-kort {
+      background: #f8fafc;
+      border: 1px solid #e0e6ed;
+      border-radius: 8px;
+      padding: 12px 14px;
+    }
+
+    .koncept-titel {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #1a1a2e;
+      margin-bottom: 4px;
+    }
+
+    .koncept-beskr {
+      font-size: 0.78rem;
+      color: #64748b;
+      line-height: 1.4;
+    }
+
+    /* ── Print ── */
+    @media print {
+      body { background: #fff; padding: 0; }
+      .sida { box-shadow: none; border-radius: 0; overflow: visible; }
+      .kod-block    { font-size: 0.65rem; white-space: pre-wrap; overflow: visible;
+                      break-inside: avoid; page-break-inside: avoid; }
+      .tips         { break-inside: avoid; page-break-inside: avoid; }
+      .forklaring   { break-inside: avoid; page-break-inside: avoid; }
+      .punkt-lista  { break-inside: avoid; page-break-inside: avoid; }
+      .forbered     { break-inside: avoid; page-break-inside: avoid; }
+      .flode        { break-inside: avoid; page-break-inside: avoid; }
+      .mappstruktur { break-inside: avoid; page-break-inside: avoid; }
+      .installation { break-inside: avoid; page-break-inside: avoid; }
+      .apphint      { break-inside: avoid; page-break-inside: avoid; }
+      .steg-header  { break-inside: avoid; page-break-inside: avoid; }
+      .koncept-grid { break-inside: avoid; page-break-inside: avoid; }
+      .fil-badge    { break-inside: avoid; page-break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+<div class="sida">
+
+  <!-- ── Hero ── -->
+  <div class="hero">
+    <p class="hero-tag">Fullstack &middot; React + Express + SQLite</p>
+    <h1>Admin-panel för produkter</h1>
+    <p class="hero-ingress">
+      Hur man bygger en admin-sida som kan hämta produkter från databasen och
+      lägga till nya via ett formulär — kopplat direkt mot backend-API:et med fetch.
+    </p>
+    <div class="badges">
+      <span class="badge">5 steg</span>
+      <span class="badge">Nested routes</span>
+      <span class="badge">GET + POST fetch</span>
+      <span class="badge">Formulärhantering</span>
+    </div>
+  </div>
+
+  <div class="innehall">
+
+    <!-- ── Flöde ── -->
+    <div class="flode">
+      <p class="flode-rubrik">Hur admin-panelen hänger ihop</p>
+      <div class="flode-rad">
+        <div class="flode-steg">AdminLayout.jsx<br><span style="font-weight:400;color:#6366f1;font-size:0.75rem">Yttre skal + sidebar</span></div>
+        <span class="flode-pil">→</span>
+        <div class="flode-steg">AdminProdukter.jsx<br><span style="font-weight:400;color:#6366f1;font-size:0.75rem">Visa alla produkter</span></div>
+        <span class="flode-pil">→</span>
+        <div class="flode-steg">AdminNyProdukt.jsx<br><span style="font-weight:400;color:#6366f1;font-size:0.75rem">Lägg till produkt</span></div>
+        <span class="flode-pil">→</span>
+        <div class="flode-steg">POST /api/produkter<br><span style="font-weight:400;color:#6366f1;font-size:0.75rem">Sparas i databasen</span></div>
+      </div>
+    </div>
+
+    <!-- ── Förberedelse ── -->
+    <div class="forbered">
+      <p class="forbered-rubrik">Filer du skapar</p>
+      <div class="forbered-steg">
+        <div class="forbered-rad">
+          <span class="forbered-nr">1</span>
+          <span>Skapa <strong>src/components/AdminLayout.jsx</strong> — det yttre skalet med sidebar som omsluter alla admin-sidor.</span>
+        </div>
+        <div class="forbered-rad">
+          <span class="forbered-nr">2</span>
+          <span>Skapa <strong>src/pages/AdminProdukter.jsx</strong> — sidan som listar alla produkter från databasen.</span>
+        </div>
+        <div class="forbered-rad">
+          <span class="forbered-nr">3</span>
+          <span>Skapa <strong>src/pages/AdminNyProdukt.jsx</strong> — formuläret som lägger till en ny produkt via POST.</span>
+        </div>
+        <div class="forbered-rad">
+          <span class="forbered-nr">4</span>
+          <span>Uppdatera <strong>App.jsx</strong> med nested routes under <code style="background:#dcfce7;padding:1px 5px;border-radius:4px;font-size:0.82rem">/admin</code>.</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── Mappstruktur ── -->
+    <div>
+      <p class="steg-rubrik" style="margin-bottom:14px">Mappstruktur</p>
+      <div class="mappstruktur">
+<span class="mapp-rot">frontend/src/</span>
+<span class="mapp-dir">├── components/</span>
+<span class="mapp-ny">│   └── AdminLayout.jsx</span>      <span class="mapp-komm">← Ny: yttre skal med sidebar</span>
+<span class="mapp-dir">└── pages/</span>
+<span class="mapp-ny">    ├── AdminProdukter.jsx</span>   <span class="mapp-komm">← Ny: lista produkter</span>
+<span class="mapp-ny">    └── AdminNyProdukt.jsx</span>   <span class="mapp-komm">← Ny: formulär lägg till</span>
+      </div>
+    </div>
+
+    <!-- ── Steg ── -->
+    <div>
+      <p class="steg-rubrik">Steg för steg</p>
+
+      <!-- STEG 1 -->
+      <div class="steg">
+        <div class="steg-header">
+          <span class="steg-nr" style="background:#6366f1">1</span>
+          <div class="steg-meta">
+            <p class="steg-etikett">React Router</p>
+            <p class="steg-titel">Nested routes — koppla in admin i App.jsx</p>
+          </div>
+        </div>
+        <div class="steg-body">
+          <div class="forklaring">
+            <span class="forklaring-ikon">&#9432;</span>
+            <span>
+              Admin-sidorna delar ett eget skal (AdminLayout) med sidebar.
+              Det löser vi med <strong>nested routes</strong> — en Route inuti en annan.
+              <code>&lt;Outlet /&gt;</code> är platsen där de inre sidorna ritas ut.
+            </span>
+          </div>
+
+          <span class="fil-badge">&#128196; App.jsx</span>
+          <pre class="kod-block"><span class="js-kom">// Importera de tre nya komponenterna högst upp i App.jsx</span>
+<span class="js-kw">import</span> AdminLayout    <span class="js-kw">from</span> <span class="js-str">'./components/AdminLayout'</span>  <span class="js-kom">// Skalet med sidebar</span>
+<span class="js-kw">import</span> AdminProdukter <span class="js-kw">from</span> <span class="js-str">'./pages/AdminProdukter'</span>      <span class="js-kom">// Sidan som listar produkter</span>
+<span class="js-kw">import</span> AdminNyProdukt <span class="js-kw">from</span> <span class="js-str">'./pages/AdminNyProdukt'</span>      <span class="js-kom">// Formulärsidan</span>
+
+<span class="js-kom">// Inuti &lt;Routes&gt; — lägg till dessa rader:</span>
+
+<span class="js-kom">// Yttre route: /admin visar AdminLayout (sidebar + skal)</span>
+&lt;Route path=<span class="js-str">"/admin"</span> element={&lt;AdminLayout /&gt;}&gt;
+
+  <span class="js-kom">// Inre route: /admin/products — visas inuti AdminLayouts &lt;Outlet /&gt;</span>
+  &lt;Route path=<span class="js-str">"products"</span>     element={&lt;AdminProdukter /&gt;} /&gt;
+
+  <span class="js-kom">// Inre route: /admin/products/new — formuläret för ny produkt</span>
+  &lt;Route path=<span class="js-str">"products/new"</span> element={&lt;AdminNyProdukt /&gt;} /&gt;
+
+&lt;/Route&gt;</pre>
+
+          <ul class="punkt-lista" style="margin-top:12px">
+            <li><span class="hak" style="background:#6366f1">✓</span> Den yttre Route (<code>/admin</code>) renderar <strong>AdminLayout</strong> — skalet med sidebar</li>
+            <li><span class="hak" style="background:#6366f1">✓</span> De inre Route:erna renderas inuti layoutens <code>&lt;Outlet /&gt;</code></li>
+            <li><span class="hak" style="background:#6366f1">✓</span> <code>path="products"</code> (utan /) = relativ sökväg → blir <code>/admin/products</code></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- STEG 2 -->
+      <div class="steg">
+        <div class="steg-header">
+          <span class="steg-nr" style="background:#7c3aed">2</span>
+          <div class="steg-meta">
+            <p class="steg-etikett">React Router</p>
+            <p class="steg-titel">AdminLayout.jsx — skalet med sidebar och Outlet</p>
+          </div>
+        </div>
+        <div class="steg-body">
+          <div class="forklaring">
+            <span class="forklaring-ikon">&#9432;</span>
+            <span>
+              AdminLayout är ett <strong>omslutande skal</strong> som alltid visas på admin-sidor.
+              <code>&lt;Outlet /&gt;</code> är en platshållare — React byter ut den mot
+              den aktuella under-sidan (AdminProdukter eller AdminNyProdukt).
+            </span>
+          </div>
+
+          <span class="fil-badge">&#128196; components/AdminLayout.jsx</span>
+          <pre class="kod-block"><span class="js-kom">// NavLink = länk som vet om den är aktiv, Outlet = platshållare för undersidan</span>
+<span class="js-kw">import</span> { NavLink, Outlet } <span class="js-kw">from</span> <span class="js-str">'react-router-dom'</span>
+
+<span class="js-kw">const</span> <span class="js-fn">AdminLayout</span> = () => {
+  <span class="js-kw">return</span> (
+    <span class="js-kom">// Yttre skal — visas på ALLA admin-sidor</span>
+    &lt;div className=<span class="js-str">"admin-wrapper"</span>&gt;
+
+      <span class="js-kom">// Sidhuvud med titel — syns alltid</span>
+      &lt;header&gt;
+        &lt;h1&gt;Administration&lt;/h1&gt;
+      &lt;/header&gt;
+
+      &lt;div className=<span class="js-str">"admin-body"</span>&gt;
+
+        <span class="js-kom">// Sidebar med nav-länkar till admin-sektionerna</span>
+        &lt;nav className=<span class="js-str">"admin-sidebar"</span>&gt;
+          <span class="js-kom">// NavLink lägger automatiskt till CSS-klass "active" på den aktiva länken</span>
+          &lt;NavLink to=<span class="js-str">"/admin/products"</span>&gt;Produkter&lt;/NavLink&gt;
+        &lt;/nav&gt;
+
+        &lt;main className=<span class="js-str">"admin-content"</span>&gt;
+          <span class="js-kom">// Outlet = React byter ut denna mot rätt undersida beroende på URL:en</span>
+          <span class="js-kom">// På /admin/products visas AdminProdukter här inne</span>
+          <span class="js-kom">// På /admin/products/new visas AdminNyProdukt här inne</span>
+          &lt;Outlet /&gt;
+        &lt;/main&gt;
+
+      &lt;/div&gt;
+    &lt;/div&gt;
+  )
+}
+
+<span class="js-kom">// Exportera så att App.jsx kan importera komponenten</span>
+<span class="js-kw">export default</span> AdminLayout</pre>
+
+          <ul class="punkt-lista" style="margin-top:12px">
+            <li><span class="hak" style="background:#7c3aed">✓</span> <strong>NavLink</strong> — som Link men lägger automatiskt till <code>active</code>-klass på aktiv länk</li>
+            <li><span class="hak" style="background:#7c3aed">✓</span> <strong>&lt;Outlet /&gt;</strong> — React sätter in rätt under-sida här beroende på URL:en</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- STEG 3 -->
+      <div class="steg">
+        <div class="steg-header">
+          <span class="steg-nr" style="background:#0d9488">3</span>
+          <div class="steg-meta">
+            <p class="steg-etikett">GET fetch</p>
+            <p class="steg-titel">AdminProdukter.jsx — hämta och visa produkter</p>
+          </div>
+        </div>
+        <div class="steg-body">
+          <div class="forklaring">
+            <span class="forklaring-ikon">&#9432;</span>
+            <span>
+              Här används <strong>inte</strong> useEffect — hämtningen triggas istället av ett
+              knapptryck. Det är ett vanligt mönster i admin-verktyg där man vill
+              kontrollera <em>när</em> data hämtas.
+            </span>
+          </div>
+
+          <span class="fil-badge">&#128196; pages/AdminProdukter.jsx</span>
+          <pre class="kod-block"><span class="js-kw">import</span> { useState }     <span class="js-kw">from</span> <span class="js-str">'react'</span>
+<span class="js-kw">import</span> { useNavigate } <span class="js-kw">from</span> <span class="js-str">'react-router-dom'</span>
+
+<span class="js-kw">const</span> <span class="js-fn">AdminProdukter</span> = () => {
+  <span class="js-kom">// produkter = listan vi får tillbaka från API:et, börjar tom</span>
+  <span class="js-kw">const</span> [produkter, setProdukter] = <span class="js-fn">useState</span>([])
+
+  <span class="js-kom">// loading = true medan vi väntar på svar — används för att visa "Laddar..."</span>
+  <span class="js-kw">const</span> [loading, setLoading] = <span class="js-fn">useState</span>(<span class="js-kw">false</span>)
+
+  <span class="js-kom">// useNavigate ger oss en funktion för att byta sida utan &lt;Link&gt;</span>
+  <span class="js-kw">const</span> navigate = <span class="js-fn">useNavigate</span>()
+
+  <span class="js-kom">// Denna funktion körs när användaren klickar "Ladda produkter"</span>
+  <span class="js-kw">const</span> <span class="js-fn">laddaProdukter</span> = () => {
+    <span class="js-fn">setLoading</span>(<span class="js-kw">true</span>)                                   <span class="js-kom">// Visa laddningsindikator</span>
+
+    <span class="js-fn">fetch</span>(<span class="js-str">'http://localhost:3000/api/produkter'</span>)        <span class="js-kom">// Anropa backend-API:et</span>
+      .<span class="js-fn">then</span>(res => res.<span class="js-fn">json</span>())                          <span class="js-kom">// Tolka svaret som JSON</span>
+      .<span class="js-fn">then</span>(data => {
+        <span class="js-fn">setProdukter</span>(data)                              <span class="js-kom">// Spara produktlistan i state</span>
+        <span class="js-fn">setLoading</span>(<span class="js-kw">false</span>)                              <span class="js-kom">// Dölj laddningsindikatorn</span>
+      })
+  }
+
+  <span class="js-kw">return</span> (
+    &lt;div&gt;
+      <span class="js-kom">// onClick kör laddaProdukter — disabled gör knappen inaktiv under hämtning</span>
+      &lt;button onClick={laddaProdukter} disabled={loading}&gt;
+        {loading ? <span class="js-str">'Laddar...'</span> : <span class="js-str">'Ladda produkter'</span>}   <span class="js-kom">// Byt text beroende på läge</span>
+      &lt;/button&gt;
+
+      <span class="js-kom">// navigate() byter sida programmatiskt — samma som att klicka en länk</span>
+      &lt;button onClick={() => <span class="js-fn">navigate</span>(<span class="js-str">'/admin/products/new'</span>)}&gt;
+        Ny produkt
+      &lt;/button&gt;
+
+      <span class="js-kom">// Tabell med kolumnrubriker</span>
+      &lt;table&gt;
+        &lt;thead&gt;
+          &lt;tr&gt;&lt;th&gt;Namn&lt;/th&gt;&lt;th&gt;SKU&lt;/th&gt;&lt;th&gt;Pris&lt;/th&gt;&lt;/tr&gt;
+        &lt;/thead&gt;
+        &lt;tbody&gt;
+          <span class="js-kom">// Loopa igenom produktlistan och skapa en tabellrad per produkt</span>
+          {produkter.<span class="js-fn">map</span>(p => (
+            &lt;tr key={p.id}&gt;              <span class="js-kom">// key = unikt id, krävs av React</span>
+              &lt;td&gt;{p.namn}&lt;/td&gt;
+              &lt;td&gt;{p.sku}&lt;/td&gt;
+              &lt;td&gt;{p.pris} kr&lt;/td&gt;
+            &lt;/tr&gt;
+          ))}
+        &lt;/tbody&gt;
+      &lt;/table&gt;
+    &lt;/div&gt;
+  )
+}
+
+<span class="js-kw">export default</span> AdminProdukter</pre>
+
+          <ul class="punkt-lista" style="margin-top:12px">
+            <li><span class="hak" style="background:#0d9488">✓</span> <strong>useState(false)</strong> för loading — knappen visar "Laddar…" och inaktiveras under hämtning</li>
+            <li><span class="hak" style="background:#0d9488">✓</span> <strong>useNavigate()</strong> — navigerar programmatiskt till en annan sida utan &lt;Link&gt;</li>
+            <li><span class="hak" style="background:#0d9488">✓</span> <strong>disabled={loading}</strong> — förhindrar att knappen trycks flera gånger</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- STEG 4 -->
+      <div class="steg">
+        <div class="steg-header">
+          <span class="steg-nr" style="background:#b45309">4</span>
+          <div class="steg-meta">
+            <p class="steg-etikett">POST fetch + Formulär</p>
+            <p class="steg-titel">AdminNyProdukt.jsx — formulär som lägger till i databasen</p>
+          </div>
+        </div>
+        <div class="steg-body">
+          <div class="forklaring">
+            <span class="forklaring-ikon">&#9432;</span>
+            <span>
+              Istället för ett separat state per fält använder vi <strong>ett enda state-objekt</strong>
+              för hela formuläret. En enda <code>handleChange</code>-funktion hanterar alla fält
+              med hjälp av <code>[name]: value</code> — namnet på input-elementet används som nyckel.
+            </span>
+          </div>
+
+          <div class="koncept-grid">
+            <div class="koncept-kort">
+              <p class="koncept-titel">e.preventDefault()</p>
+              <p class="koncept-beskr">Stoppar webbläsaren från att ladda om sidan när formuläret skickas — annars försvinner all data.</p>
+            </div>
+            <div class="koncept-kort">
+              <p class="koncept-titel">JSON.stringify()</p>
+              <p class="koncept-beskr">Omvandlar JS-objektet till en JSON-textsträng som kan skickas i fetch-anropets body.</p>
+            </div>
+            <div class="koncept-kort">
+              <p class="koncept-titel">Content-Type: application/json</p>
+              <p class="koncept-beskr">Talar om för servern att kroppen är JSON — annars kan den inte läsa datan.</p>
+            </div>
+            <div class="koncept-kort">
+              <p class="koncept-titel">navigate('/admin/products')</p>
+              <p class="koncept-beskr">Skickar användaren tillbaka till produktlistan direkt efter att produkten sparats.</p>
+            </div>
+          </div>
+
+          <span class="fil-badge">&#128196; pages/AdminNyProdukt.jsx</span>
+          <pre class="kod-block"><span class="js-kw">import</span> { useState }     <span class="js-kw">from</span> <span class="js-str">'react'</span>
+<span class="js-kw">import</span> { useNavigate } <span class="js-kw">from</span> <span class="js-str">'react-router-dom'</span>
+
+<span class="js-kw">const</span> <span class="js-fn">AdminNyProdukt</span> = () => {
+  <span class="js-kom">// ETT state-objekt med alla fält — börjar med tomma strängar</span>
+  <span class="js-kw">const</span> [formData, setFormData] = <span class="js-fn">useState</span>({
+    namn: <span class="js-str">''</span>, beskrivning: <span class="js-str">''</span>, sku: <span class="js-str">''</span>, pris: <span class="js-str">''</span>, image: <span class="js-str">''</span>
+  })
+  <span class="js-kw">const</span> navigate = <span class="js-fn">useNavigate</span>()   <span class="js-kom">// För att byta sida efter att produkten sparats</span>
+
+  <span class="js-kom">// Körs varje gång användaren skriver i ett fält</span>
+  <span class="js-kw">const</span> <span class="js-fn">handleChange</span> = (e) => {
+    <span class="js-kw">const</span> { name, value } = e.target   <span class="js-kom">// Hämta fältets name och det nya värdet</span>
+
+    <span class="js-kom">// Uppdatera bara det fält som ändrades, behåll resten som de är (...prev)</span>
+    <span class="js-kom">// [name] = dynamisk nyckel — t.ex. name="namn" → { namn: value }</span>
+    <span class="js-fn">setFormData</span>(prev => ({ ...prev, [name]: value }))
+  }
+
+  <span class="js-kom">// Körs när användaren klickar "Lägg till" (formuläret skickas)</span>
+  <span class="js-kw">const</span> <span class="js-fn">handleSubmit</span> = (e) => {
+    e.<span class="js-fn">preventDefault</span>()   <span class="js-kom">// Stoppar webbläsaren från att ladda om sidan</span>
+
+    <span class="js-fn">fetch</span>(<span class="js-str">'http://localhost:3000/api/produkter'</span>, {
+      method:  <span class="js-str">'POST'</span>,                                    <span class="js-kom">// POST = skicka data till servern</span>
+      headers: { <span class="js-str">'Content-Type'</span>: <span class="js-str">'application/json'</span> },   <span class="js-kom">// Tala om att vi skickar JSON</span>
+      body:    JSON.<span class="js-fn">stringify</span>(formData),                  <span class="js-kom">// Omvandla JS-objekt → JSON-text</span>
+    })
+      .<span class="js-fn">then</span>(res => res.<span class="js-fn">json</span>())                            <span class="js-kom">// Tolka serverns svar</span>
+      .<span class="js-fn">then</span>(() => <span class="js-fn">navigate</span>(<span class="js-str">'/admin/products'</span>))          <span class="js-kom">// Gå tillbaka till produktlistan</span>
+  }
+
+  <span class="js-kw">return</span> (
+    <span class="js-kom">// onSubmit kör handleSubmit när formuläret skickas</span>
+    &lt;form onSubmit={handleSubmit}&gt;
+
+      &lt;label&gt;Namn&lt;/label&gt;
+      <span class="js-kom">// name="namn" måste matcha nyckeln i formData — handleChange använder det</span>
+      &lt;input name=<span class="js-str">"namn"</span> value={formData.namn} onChange={handleChange} required /&gt;
+
+      &lt;label&gt;Beskrivning&lt;/label&gt;
+      &lt;textarea name=<span class="js-str">"beskrivning"</span> value={formData.beskrivning} onChange={handleChange} /&gt;
+
+      &lt;label&gt;SKU&lt;/label&gt;
+      &lt;input name=<span class="js-str">"sku"</span> value={formData.sku} onChange={handleChange} /&gt;
+
+      &lt;label&gt;Pris&lt;/label&gt;
+      <span class="js-kom">// type="number" gör att bara siffror accepteras</span>
+      &lt;input name=<span class="js-str">"pris"</span> type=<span class="js-str">"number"</span> value={formData.pris} onChange={handleChange} required /&gt;
+
+      &lt;label&gt;Bild (URL)&lt;/label&gt;
+      &lt;input name=<span class="js-str">"image"</span> value={formData.image} onChange={handleChange} /&gt;
+
+      <span class="js-kom">// type="submit" skickar formuläret och triggar onSubmit ovan</span>
+      &lt;button type=<span class="js-str">"submit"</span>&gt;Lägg till&lt;/button&gt;
+    &lt;/form&gt;
+  )
+}
+
+<span class="js-kw">export default</span> AdminNyProdukt</pre>
+
+          <ul class="punkt-lista" style="margin-top:12px">
+            <li><span class="hak" style="background:#b45309">✓</span> <strong>[name]: value</strong> — hakparentsnotation, sätter rätt nyckel dynamiskt baserat på inputens name-attribut</li>
+            <li><span class="hak" style="background:#b45309">✓</span> <strong>...prev</strong> — spread-operator, kopierar alla befintliga fält innan vi byter ett</li>
+            <li><span class="hak" style="background:#b45309">✓</span> Varje <code>&lt;input name="..."&gt;</code> måste ha ett <strong>name</strong> som matchar nyckeln i formData</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- STEG 5 -->
+      <div class="steg">
+        <div class="steg-header">
+          <span class="steg-nr" style="background:#be185d">5</span>
+          <div class="steg-meta">
+            <p class="steg-etikett">Express backend</p>
+            <p class="steg-titel">POST-routen i server.js tar emot och sparar produkten</p>
+          </div>
+        </div>
+        <div class="steg-body">
+          <div class="forklaring">
+            <span class="forklaring-ikon">&#9432;</span>
+            <span>
+              Backend tar emot JSON-datan från React via <code>req.body</code>,
+              skapar automatiskt en <strong>slug</strong> från produktnamnet och
+              sparar allt i databasen med INSERT.
+            </span>
+          </div>
+
+          <span class="fil-badge">&#128196; backend/server.js — POST-routen</span>
+          <pre class="kod-block"><span class="js-kom">// Lyssnar på POST-anrop till /api/produkter från React-formuläret</span>
+app.<span class="js-fn">post</span>(<span class="js-str">'/api/produkter'</span>, (req, res) => {
+
+  <span class="js-kom">// req.body innehåller JSON-datan React skickade — plocka ut fälten</span>
+  <span class="js-kw">const</span> { namn, beskrivning, sku, pris, image } = req.body
+
+  <span class="js-kom">// Bygg en slug från namnet — "Laptop Pro" → "laptop-pro"</span>
+  <span class="js-kw">const</span> slug = namn
+    .<span class="js-fn">toLowerCase</span>()           <span class="js-kom">// Gör om till gemener</span>
+    .<span class="js-fn">replace</span>(/\s+/g, <span class="js-str">'-'</span>)    <span class="js-kom">// Byt mellanslag mot bindestreck</span>
+    .<span class="js-fn">replace</span>(/[^a-z0-9-]/g, <span class="js-str">''</span>) <span class="js-kom">// Ta bort allt som inte är bokstav, siffra eller -</span>
+
+  <span class="js-kom">// Förbered SQL-frågan med ? som platshållare (skyddar mot SQL-injection)</span>
+  <span class="js-kw">const</span> result = db.<span class="js-fn">prepare</span>(
+    <span class="js-str">'INSERT INTO produkter (namn, beskrivning, sku, slug, pris, image) VALUES (?, ?, ?, ?, ?, ?)'</span>
+  ).<span class="js-fn">run</span>(namn, beskrivning, sku, slug, pris, image)  <span class="js-kom">// Skicka in värdena i ordning</span>
+
+  <span class="js-kom">// Svara med HTTP 201 (= "Skapad") och id:t på den nya raden i databasen</span>
+  res.<span class="js-fn">status</span>(<span class="js-num">201</span>).<span class="js-fn">json</span>({ id: result.lastInsertRowid })
+})</pre>
+
+          <ul class="punkt-lista" style="margin-top:12px">
+            <li><span class="hak" style="background:#be185d">✓</span> <strong>req.body</strong> — innehåller JSON-datan som React skickade (kräver <code>app.use(express.json())</code>)</li>
+            <li><span class="hak" style="background:#be185d">✓</span> <strong>slug</strong> skapas automatiskt — React behöver inte skicka den</li>
+            <li><span class="hak" style="background:#be185d">✓</span> <strong>status(201)</strong> — HTTP-kod för "Created", mer korrekt än 200 för POST</li>
+            <li><span class="hak" style="background:#be185d">✓</span> <strong>lastInsertRowid</strong> — id:t på den nyss sparade raden i databasen</li>
+          </ul>
+
+          <div class="tips">
+            <strong>Testa flödet:</strong> Fyll i formuläret på <code>/admin/products/new</code> och klicka
+            "Lägg till". Du ska hamna på <code>/admin/products</code> — klicka "Ladda produkter"
+            och kontrollera att den nya produkten dyker upp i tabellen.
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /steg-container -->
+
+    <!-- ── App.jsx-hint ── -->
+    <div class="apphint">
+      <p class="apphint-rubrik">Sammanfattning — vad som skiljer admin från vanliga sidor</p>
+      <p class="apphint-under">
+        Admin-panelen använder tre mönster som är nya jämfört med en vanlig React-sida:
+      </p>
+      <ul class="punkt-lista">
+        <li><span class="hak" style="background:#d97706">✓</span> <strong>Nested routes</strong> — en Route inuti en annan, AdminLayout omsluter alla admin-sidor via <code>&lt;Outlet /&gt;</code></li>
+        <li><span class="hak" style="background:#d97706">✓</span> <strong>Ett formData-objekt</strong> — istället för ett useState per fält, hanteras alla fält med en enda handleChange</li>
+        <li><span class="hak" style="background:#d97706">✓</span> <strong>fetch med POST</strong> — skickar data <em>till</em> servern (GET hämtar, POST skickar)</li>
+        <li><span class="hak" style="background:#d97706">✓</span> <strong>useNavigate</strong> — omdirigerar programmatiskt efter att formuläret sparats</li>
+        <li><span class="hak" style="background:#d97706">✓</span> <strong>Knapp-triggrad GET</strong> — data hämtas vid knapptryck, inte automatiskt med useEffect</li>
+      </ul>
+    </div>
+
+  </div><!-- /innehall -->
+</div><!-- /sida -->
+</body>
+</html>

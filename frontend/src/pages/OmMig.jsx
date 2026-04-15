@@ -1,6 +1,10 @@
+import usePageTitle from '../hooks/usePageTitle';
+
 const fardigheter = ["HTML & CSS", "JavaScript", "React", "Git & GitHub", "Node.js"];
 
 function OmMig() {
+  usePageTitle('Om mig');
+
   return (
     <section className="om-mig">
       <div className="om-mig-box">

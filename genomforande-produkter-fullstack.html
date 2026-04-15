@@ -1,0 +1,1050 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Genomförande – Produkter Fullstack</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap');
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #f4f6f8;
+      color: #1a1a2e;
+      padding: 40px 24px;
+    }
+
+    .sida {
+      max-width: 820px;
+      margin: 0 auto;
+      background: #fff;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 4px 32px rgba(0,0,0,0.08);
+    }
+
+    /* ── Hero ── */
+    .hero {
+      background: linear-gradient(135deg, #021024 0%, #052659 60%, #0a3a6e 100%);
+      padding: 48px 48px 40px;
+    }
+
+    .hero-tag {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #7DA0CA;
+      margin-bottom: 10px;
+    }
+
+    .hero h1 {
+      font-size: 2.1rem;
+      font-weight: 800;
+      color: #fff;
+      margin-bottom: 12px;
+      line-height: 1.2;
+    }
+
+    .hero-ingress {
+      color: #C1E8FF;
+      font-size: 0.95rem;
+      line-height: 1.7;
+      max-width: 580px;
+      margin-bottom: 24px;
+    }
+
+    .badges {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.18);
+      color: #C1E8FF;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 5px 14px;
+      border-radius: 999px;
+    }
+
+    /* ── Innehåll ── */
+    .innehall {
+      padding: 40px 48px 56px;
+      display: flex;
+      flex-direction: column;
+      gap: 40px;
+    }
+
+    /* ── Flödesöversikt ── */
+    .flode {
+      background: #f0f7ff;
+      border: 1px solid #bdd4ee;
+      border-radius: 12px;
+      padding: 24px 28px;
+    }
+
+    .flode-rubrik {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #5483B3;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: 16px;
+    }
+
+    .flode-rad {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .flode-steg {
+      background: #fff;
+      border: 1px solid #c8d6e3;
+      border-radius: 8px;
+      padding: 10px 16px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #1a1a2e;
+      text-align: center;
+    }
+
+    .flode-pil {
+      font-size: 1.2rem;
+      color: #5483B3;
+      font-weight: 700;
+    }
+
+    /* ── Installation ── */
+    .installation {
+      background: #f8fafc;
+      border: 1px solid #e0e6ed;
+      border-radius: 12px;
+      padding: 28px;
+    }
+
+    .sektion-rubrik {
+      font-size: 1rem;
+      font-weight: 700;
+      color: #1a1a2e;
+      margin-bottom: 16px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid #e0e6ed;
+    }
+
+    .stack-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .stack-kort {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: #fff;
+      border: 1px solid #e0e6ed;
+      border-radius: 8px;
+      padding: 10px 14px;
+    }
+
+    .prick {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .stack-namn {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #1a1a2e;
+    }
+
+    .stack-beskr {
+      font-size: 0.75rem;
+      color: #7DA0CA;
+    }
+
+    .kodrad {
+      background: #0f172a;
+      border-radius: 8px;
+      padding: 12px 16px;
+      font-family: 'Consolas', 'Monaco', monospace;
+      font-size: 0.82rem;
+      color: #e2e8f0;
+    }
+
+    /* ── Steg-rubriker ── */
+    .steg-rubrik {
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: #1a1a2e;
+      margin-bottom: 4px;
+    }
+
+    .steg-rubrik::after {
+      content: '';
+      display: block;
+      width: 36px;
+      height: 3px;
+      background: linear-gradient(90deg, #5483B3, #7DA0CA);
+      border-radius: 2px;
+      margin-top: 8px;
+    }
+
+    /* ── Steg-block ── */
+    .steg {
+      border: 1px solid #e0e6ed;
+      border-radius: 12px;
+      overflow: hidden;
+      margin-top: 14px;
+    }
+
+    .steg-header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 16px 20px;
+      background: #f8fafc;
+      border-bottom: 1px solid #e0e6ed;
+    }
+
+    .steg-nr {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      color: #fff;
+      font-size: 0.75rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .steg-meta {
+      flex: 1;
+    }
+
+    .steg-etikett {
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #7DA0CA;
+      margin-bottom: 2px;
+    }
+
+    .steg-titel {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: #1a1a2e;
+    }
+
+    .steg-body {
+      padding: 16px 20px;
+    }
+
+    .forklaring {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      background: #eaf1f8;
+      border: 1px solid #c8d6e3;
+      border-radius: 7px;
+      padding: 9px 13px;
+      font-size: 0.83rem;
+      color: #1a1a2e;
+      margin-bottom: 14px;
+      line-height: 1.5;
+    }
+
+    .forklaring-ikon {
+      flex-shrink: 0;
+      margin-top: 1px;
+      color: #5483B3;
+    }
+
+    .punkt-lista {
+      list-style: none;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      margin-bottom: 14px;
+    }
+
+    .punkt-lista li {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      font-size: 0.87rem;
+      color: #334155;
+      line-height: 1.5;
+    }
+
+    .hak {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 0.7rem;
+      color: #fff;
+      margin-top: 1px;
+    }
+
+    .kod-block {
+      background: #0f172a;
+      border-radius: 8px;
+      padding: 14px 16px;
+      font-family: 'Consolas', 'Monaco', monospace;
+      font-size: 0.77rem;
+      color: #e2e8f0;
+      line-height: 1.65;
+      overflow-x: auto;
+      white-space: pre;
+    }
+
+    .kod-label {
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: #94a3b8;
+      margin-bottom: 6px;
+    }
+
+    /* SQL-syntax färger */
+    .sql-kw   { color: #7dd3fc; }  /* nyckelord */
+    .sql-typ  { color: #86efac; }  /* datatyper */
+    .sql-str  { color: #fca5a5; }  /* strängar  */
+    .sql-num  { color: #fdba74; }  /* nummer    */
+    .sql-kom  { color: #6b7280; font-style: italic; }  /* kommentar */
+
+    /* JS-syntax färger */
+    .js-kw   { color: #c084fc; }
+    .js-str  { color: #fca5a5; }
+    .js-kom  { color: #6b7280; font-style: italic; }
+    .js-fn   { color: #7dd3fc; }
+    .js-num  { color: #fdba74; }
+
+    /* JSON-vy */
+    .json-vy {
+      background: #0f172a;
+      border-radius: 8px;
+      padding: 14px 16px;
+      font-family: 'Consolas', 'Monaco', monospace;
+      font-size: 0.77rem;
+      line-height: 1.65;
+      white-space: pre;
+    }
+
+    .json-key   { color: #7dd3fc; }
+    .json-str   { color: #fca5a5; }
+    .json-num   { color: #fdba74; }
+    .json-bool  { color: #86efac; }
+
+    /* Url-rad */
+    .url-rad {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: #0f172a;
+      border-radius: 8px;
+      padding: 10px 14px;
+      margin-bottom: 12px;
+    }
+
+    .url-metod {
+      background: #22c55e;
+      color: #fff;
+      font-size: 0.7rem;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 4px;
+      flex-shrink: 0;
+    }
+
+    .url-text {
+      font-family: 'Consolas', monospace;
+      font-size: 0.82rem;
+      color: #7dd3fc;
+    }
+
+    /* Tips-ruta */
+    .tips {
+      background: #fefce8;
+      border: 1px solid #fde047;
+      border-radius: 8px;
+      padding: 10px 14px;
+      font-size: 0.83rem;
+      color: #713f12;
+      margin-top: 12px;
+      line-height: 1.5;
+    }
+
+    /* ── Förberedelse-ruta ── */
+    .forbered {
+      background: #f0fdf4;
+      border: 1px solid #86efac;
+      border-radius: 12px;
+      padding: 24px 28px;
+    }
+
+    .forbered-rubrik {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #16a34a;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: 16px;
+    }
+
+    .forbered-steg {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .forbered-rad {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      font-size: 0.88rem;
+      color: #1a1a2e;
+      line-height: 1.5;
+    }
+
+    .forbered-nr {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: #16a34a;
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    /* ── Mappstruktur ── */
+    .mappstruktur {
+      background: #0f172a;
+      border-radius: 10px;
+      padding: 18px 20px;
+      font-family: 'Consolas', 'Monaco', monospace;
+      font-size: 0.8rem;
+      line-height: 1.9;
+      color: #e2e8f0;
+    }
+
+    .mapp-rot     { color: #e2e8f0; font-weight: 700; }
+    .mapp-dir     { color: #7dd3fc; font-weight: 700; }
+    .mapp-fil     { color: #e2e8f0; }
+    .mapp-ny      { color: #86efac; font-weight: 700; }
+    .mapp-komm    { color: #6b7280; font-style: italic; }
+
+    /* ── Antingen/Eller-avdelare ── */
+    .eller-avdelare {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin: 10px 0;
+    }
+
+    .eller-linje {
+      flex: 1;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, #e0e6ed);
+    }
+
+    .eller-linje.hoger {
+      background: linear-gradient(90deg, #e0e6ed, transparent);
+    }
+
+    .eller-badge {
+      background: #1e293b;
+      color: #f8fafc;
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 6px 18px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .metod-etikett {
+      display: inline-block;
+      font-size: 0.68rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 2px 8px;
+      border-radius: 4px;
+      margin-right: 8px;
+    }
+
+    /* ── App.jsx-hint ── */
+    .apphint {
+      background: #fffbeb;
+      border: 2px solid #fbbf24;
+      border-radius: 12px;
+      padding: 24px 28px;
+    }
+
+    .apphint-rubrik {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #92400e;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: 6px;
+    }
+
+    .apphint-under {
+      font-size: 0.88rem;
+      color: #78350f;
+      margin-bottom: 16px;
+      line-height: 1.5;
+    }
+
+    /* ── Print ── */
+    @media print {
+      body { background: #fff; padding: 0; }
+      .sida { box-shadow: none; border-radius: 0; overflow: visible; }
+      .kod-block  { font-size: 0.65rem; white-space: pre-wrap; overflow: visible;
+                    break-inside: avoid; page-break-inside: avoid; }
+      .json-vy    { font-size: 0.65rem; overflow: visible;
+                    break-inside: avoid; page-break-inside: avoid; }
+      .tips       { break-inside: avoid; page-break-inside: avoid; }
+      .forklaring { break-inside: avoid; page-break-inside: avoid; }
+      .punkt-lista { break-inside: avoid; page-break-inside: avoid; }
+      .forbered   { break-inside: avoid; page-break-inside: avoid; }
+      .flode      { break-inside: avoid; page-break-inside: avoid; }
+      .mappstruktur { break-inside: avoid; page-break-inside: avoid; }
+      .installation { break-inside: avoid; page-break-inside: avoid; }
+      .url-rad    { break-inside: avoid; page-break-inside: avoid; }
+      .apphint    { break-inside: avoid; page-break-inside: avoid; }
+      .eller-avdelare { break-inside: avoid; page-break-inside: avoid; }
+      .steg-header { break-inside: avoid; page-break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <div class="sida">
+
+    <!-- ── Hero ── -->
+    <div class="hero">
+      <p class="hero-tag">Fullstack &middot; Express + SQLite + React</p>
+      <h1>Produktsidan från grunden</h1>
+      <p class="hero-ingress">
+        Steg för steg: hur backenden skapades, hur produkttabellen byggdes med SQL,
+        hur vi lade till produkter, kopplade ihop allt med React och verifierade att
+        API:et returnerar rätt data som JSON.
+      </p>
+      <div class="badges">
+        <span class="badge">5 steg</span>
+        <span class="badge">Express + SQLite</span>
+        <span class="badge">React + fetch</span>
+        <span class="badge">JSON-verifiering</span>
+      </div>
+    </div>
+
+    <div class="innehall">
+
+      <!-- ── Förberedelse ── -->
+      <div class="forbered">
+        <p class="forbered-rubrik">Innan du börjar — skapa dessa mappar och filer</p>
+        <div class="forbered-steg">
+          <div class="forbered-rad">
+            <span class="forbered-nr">1</span>
+            <span>Skapa en ny mapp som heter <strong>backend</strong> i din projektmapp och öppna den i terminalen.</span>
+          </div>
+          <div class="forbered-rad">
+            <span class="forbered-nr">2</span>
+            <span>Kör <code style="background:#dcfce7;padding:1px 5px;border-radius:4px;font-size:0.82rem">npm init -y</code> och sedan <code style="background:#dcfce7;padding:1px 5px;border-radius:4px;font-size:0.82rem">npm install express better-sqlite3 cors</code> i backend-mappen.</span>
+          </div>
+          <div class="forbered-rad">
+            <span class="forbered-nr">3</span>
+            <span>Skapa filerna <strong>skapaDb.js</strong> och <strong>server.js</strong> i backend-mappen.</span>
+          </div>
+          <div class="forbered-rad">
+            <span class="forbered-nr">4</span>
+            <span>I ditt <strong>frontend/src/pages/</strong>-mapp — skapa en ny fil: <strong>Produkter.jsx</strong></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── Mappstruktur ── -->
+      <div>
+        <p class="steg-rubrik" style="margin-bottom:14px">Mappstruktur</p>
+        <div class="mappstruktur">
+<span class="mapp-rot">mitt-projekt/</span>
+<span class="mapp-dir">├── backend/</span>               <span class="mapp-komm">← Ny mapp du skapar</span>
+<span class="mapp-fil">│   ├── node_modules/</span>
+<span class="mapp-fil">│   ├── package.json</span>
+<span class="mapp-ny">│   ├── skapaDb.js</span>         <span class="mapp-komm">← Ny fil: skapar databasen (körs en gång)</span>
+<span class="mapp-ny">│   ├── server.js</span>          <span class="mapp-komm">← Ny fil: Express-servern / API:et</span>
+<span class="mapp-ny">│   └── produkter.db</span>       <span class="mapp-komm">← Skapas automatiskt när du kör skapaDb.js</span>
+<span class="mapp-fil">│</span>
+<span class="mapp-dir">└── frontend/</span>
+<span class="mapp-fil">    ├── src/</span>
+<span class="mapp-fil">    │   ├── pages/</span>
+<span class="mapp-ny">    │   │   └── Produkter.jsx</span>  <span class="mapp-komm">← Ny fil: React-sidan</span>
+<span class="mapp-fil">    │   ├── App.jsx</span>            <span class="mapp-komm">← Ändra: lägg till route för /produkter</span>
+<span class="mapp-fil">    │   └── main.jsx</span>
+<span class="mapp-fil">    └── package.json</span>
+        </div>
+      </div>
+
+      <!-- ── Flödesöversikt ── -->
+      <div class="flode">
+        <p class="flode-rubrik">Hur delarna hänger ihop</p>
+        <div class="flode-rad">
+          <div class="flode-steg">produkter.db<br><span style="font-weight:400;color:#5483B3;font-size:0.75rem">SQLite-databas</span></div>
+          <span class="flode-pil">→</span>
+          <div class="flode-steg">server.js<br><span style="font-weight:400;color:#5483B3;font-size:0.75rem">Express API</span></div>
+          <span class="flode-pil">→</span>
+          <div class="flode-steg">/api/produkter<br><span style="font-weight:400;color:#5483B3;font-size:0.75rem">HTTP GET</span></div>
+          <span class="flode-pil">→</span>
+          <div class="flode-steg">Produkter.jsx<br><span style="font-weight:400;color:#5483B3;font-size:0.75rem">React-sidan</span></div>
+        </div>
+      </div>
+
+      <!-- ── Installation ── -->
+      <div class="installation">
+        <p class="sektion-rubrik">Paket som används i backend</p>
+        <div class="stack-grid">
+          <div class="stack-kort">
+            <span class="prick" style="background:#68a063"></span>
+            <div><p class="stack-namn">express</p><p class="stack-beskr">Webbserver – hanterar HTTP-anrop</p></div>
+          </div>
+          <div class="stack-kort">
+            <span class="prick" style="background:#0d9488"></span>
+            <div><p class="stack-namn">better-sqlite3</p><p class="stack-beskr">Prata med SQLite-databasen</p></div>
+          </div>
+          <div class="stack-kort">
+            <span class="prick" style="background:#b45309"></span>
+            <div><p class="stack-namn">cors</p><p class="stack-beskr">Tillåter React att hämta data</p></div>
+          </div>
+          <div class="stack-kort">
+            <span class="prick" style="background:#6366f1"></span>
+            <div><p class="stack-namn">produkter.db</p><p class="stack-beskr">Databas-filen som skapas</p></div>
+          </div>
+        </div>
+        <div class="kodrad">npm install express better-sqlite3 cors</div>
+      </div>
+
+      <!-- ── Steg ── -->
+      <div>
+        <p class="steg-rubrik">Steg för steg</p>
+
+        <!-- STEG 1 — Metod 1 -->
+        <div class="steg">
+          <div class="steg-header">
+            <span class="steg-nr" style="background:#5483B3">1</span>
+            <div class="steg-meta">
+              <p class="steg-etikett">
+                <span class="metod-etikett" style="background:#dbeafe;color:#1d4ed8">METOD 1</span>
+                Kör skapaDb.js i terminalen
+              </p>
+              <p class="steg-titel">Skapa databastabellen produkter</p>
+            </div>
+          </div>
+          <div class="steg-body">
+            <div class="forklaring">
+              <span class="forklaring-ikon">&#9432;</span>
+              <span>
+                Vi skapar en separat fil <strong>skapaDb.js</strong> som bara körs en gång.
+                Den skapar filen <strong>produkter.db</strong> och lägger till tabellen med alla kolumner.
+              </span>
+            </div>
+
+            <p class="kod-label">skapaDb.js — skapa tabellen</p>
+            <pre class="kod-block"><span class="js-kw">const</span> Database = <span class="js-fn">require</span>(<span class="js-str">'better-sqlite3'</span>)
+<span class="js-kw">const</span> db = <span class="js-kw">new</span> <span class="js-fn">Database</span>(<span class="js-str">'produkter.db'</span>)
+
+db.<span class="js-fn">exec</span>(`
+  <span class="sql-kw">CREATE TABLE IF NOT EXISTS</span> produkter (
+    id          <span class="sql-typ">INTEGER</span> <span class="sql-kw">PRIMARY KEY AUTOINCREMENT</span>,
+    namn        <span class="sql-typ">TEXT</span>    <span class="sql-kw">NOT NULL</span>,
+    beskrivning <span class="sql-typ">TEXT</span>,
+    sku         <span class="sql-typ">TEXT</span>,
+    slug        <span class="sql-typ">TEXT</span>    <span class="sql-kw">NOT NULL</span>,
+    pris        <span class="sql-typ">REAL</span>    <span class="sql-kw">NOT NULL</span>,
+    image       <span class="sql-typ">TEXT</span>
+  )
+`)</pre>
+
+            <ul class="punkt-lista" style="margin-top:12px">
+              <li><span class="hak" style="background:#5483B3">✓</span> <strong>INTEGER PRIMARY KEY AUTOINCREMENT</strong> — id räknas upp automatiskt (1, 2, 3…)</li>
+              <li><span class="hak" style="background:#5483B3">✓</span> <strong>NOT NULL</strong> — kolumnen måste ha ett värde, den får inte vara tom</li>
+              <li><span class="hak" style="background:#5483B3">✓</span> <strong>TEXT</strong> — text, <strong>REAL</strong> — decimaltal (för pris)</li>
+              <li><span class="hak" style="background:#5483B3">✓</span> <strong>slug</strong> — URL-vänligt namn, t.ex. "laptop-pro" (används i webbadresser)</li>
+              <li><span class="hak" style="background:#5483B3">✓</span> <strong>IF NOT EXISTS</strong> — kör utan fel om tabellen redan finns</li>
+            </ul>
+
+            <div class="tips">
+              <strong>Kör filen:</strong> &nbsp;<code>node skapaDb.js</code> &nbsp;— det skapar filen produkter.db på disk.
+              Kör bara en gång! Annars får du dubbletter.
+            </div>
+          </div>
+        </div>
+
+        <!-- ANTINGEN / ELLER -->
+        <div class="eller-avdelare">
+          <div class="eller-linje"></div>
+          <span class="eller-badge">&#9889; Antingen det ovan &mdash; eller det nedan</span>
+          <div class="eller-linje hoger"></div>
+        </div>
+
+        <!-- STEG 1B — Metod 2 -->
+        <div class="steg">
+          <div class="steg-header">
+            <span class="steg-nr" style="background:#475569">2</span>
+            <div class="steg-meta">
+              <p class="steg-etikett">
+                <span class="metod-etikett" style="background:#f3e8ff;color:#7c3aed">METOD 2</span>
+                Kör direkt i VS Code — inget JS behövs
+              </p>
+              <p class="steg-titel">Kör SQL i SQLite-tilläggets Query Editor</p>
+            </div>
+          </div>
+          <div class="steg-body">
+            <div class="forklaring">
+              <span class="forklaring-ikon">&#9432;</span>
+              <span>
+                Istället för att köra <strong>skapaDb.js</strong> kan du öppna databas-filen
+                i VS Code och skriva SQL direkt i tilläggets query-editor. Kräver tillägget
+                <strong>SQLite Viewer</strong> (eller <strong>alexcvzz.vscode-sqlite</strong>).
+              </span>
+            </div>
+
+            <ul class="punkt-lista">
+              <li><span class="hak" style="background:#475569">1</span> Högerklicka på <strong>produkter.db</strong> i VS Code-utforskaren</li>
+              <li><span class="hak" style="background:#475569">2</span> Välj <strong>"Open With…" → SQLite Viewer</strong></li>
+              <li><span class="hak" style="background:#475569">3</span> Klicka på knappen <strong>"Open as text"</strong> eller fliken <strong>"Query"</strong> / <strong>Execute SQL</strong></li>
+              <li><span class="hak" style="background:#475569">4</span> Klistra in din SQL-kod och tryck <strong>Ctrl + Shift + Q</strong> (eller knappen Run) för att köra</li>
+            </ul>
+
+            <p class="kod-label">Skapa tabellen — klistra in och kör</p>
+            <pre class="kod-block"><span class="sql-kw">CREATE TABLE IF NOT EXISTS</span> produkter (
+  id          <span class="sql-typ">INTEGER</span> <span class="sql-kw">PRIMARY KEY AUTOINCREMENT</span>,
+  namn        <span class="sql-typ">TEXT</span>    <span class="sql-kw">NOT NULL</span>,
+  beskrivning <span class="sql-typ">TEXT</span>,
+  sku         <span class="sql-typ">TEXT</span>,
+  slug        <span class="sql-typ">TEXT</span>    <span class="sql-kw">NOT NULL</span>,
+  pris        <span class="sql-typ">REAL</span>    <span class="sql-kw">NOT NULL</span>,
+  image       <span class="sql-typ">TEXT</span>
+);</pre>
+
+            <p class="kod-label" style="margin-top:14px">Lägg till produkter — klistra in och kör</p>
+            <pre class="kod-block"><span class="sql-kw">INSERT INTO</span> produkter (namn, beskrivning, sku, slug, pris, image)
+<span class="sql-kw">VALUES</span>
+  (<span class="sql-str">'Laptop Pro'</span>,            <span class="sql-str">'Kraftfull bärbar dator'</span>,    <span class="sql-str">'LP-001'</span>, <span class="sql-str">'laptop-pro'</span>,            <span class="sql-num">9999</span>, <span class="sql-kw">NULL</span>),
+  (<span class="sql-str">'Trådlös mus'</span>,            <span class="sql-str">'Ergonomisk trådlös mus'</span>,    <span class="sql-str">'TM-001'</span>, <span class="sql-str">'tradlos-mus'</span>,            <span class="sql-num">299</span>,  <span class="sql-kw">NULL</span>),
+  (<span class="sql-str">'Mekaniskt tangentbord'</span>,   <span class="sql-str">'RGB mekaniskt tangentbord'</span>,  <span class="sql-str">'MT-001'</span>, <span class="sql-str">'mekaniskt-tangentbord'</span>,   <span class="sql-num">1299</span>, <span class="sql-kw">NULL</span>);</pre>
+
+            <p class="kod-label" style="margin-top:14px">Verifiera — hämta alla rader</p>
+            <pre class="kod-block"><span class="sql-kw">SELECT</span> * <span class="sql-kw">FROM</span> produkter;</pre>
+
+            <div class="tips">
+              <strong>Tips:</strong> Ser du resultatet som en tabell direkt under query-editorn?
+              Då fungerar det! Du kan nu starta <code>server.js</code> och hämta samma data via API:et.
+            </div>
+          </div>
+        </div>
+
+        <!-- STEG 2 -->
+        <div class="steg">
+          <div class="steg-header">
+            <span class="steg-nr" style="background:#0d9488">2</span>
+            <div class="steg-meta">
+              <p class="steg-etikett">SQL</p>
+              <p class="steg-titel">Lägg till produkter i tabellen med INSERT</p>
+            </div>
+          </div>
+          <div class="steg-body">
+            <div class="forklaring">
+              <span class="forklaring-ikon">&#9432;</span>
+              <span>
+                Vi använder <strong>INSERT INTO</strong> för att lägga in rader i tabellen.
+                Frågetecknen <strong>?</strong> är platshållare — värdet skickas in separat
+                för att skydda mot SQL-injection.
+              </span>
+            </div>
+
+            <p class="kod-label">skapaDb.js — lägg till exempelprodukter</p>
+            <pre class="kod-block"><span class="js-kom">// Förbered en INSERT-fråga (? = platshållare för värden)</span>
+<span class="js-kw">const</span> laggTill = db.<span class="js-fn">prepare</span>(
+  <span class="js-str">'INSERT INTO produkter (namn, beskrivning, sku, slug, pris, image) VALUES (?, ?, ?, ?, ?, ?)'</span>
+)
+
+<span class="js-kom">// Kör frågan med riktiga värden</span>
+laggTill.<span class="js-fn">run</span>(<span class="js-str">'Laptop Pro'</span>, <span class="js-str">'Kraftfull bärbar dator'</span>, <span class="js-str">'LP-001'</span>, <span class="js-str">'laptop-pro'</span>, <span class="js-num">9999</span>, <span class="js-kw">null</span>)
+laggTill.<span class="js-fn">run</span>(<span class="js-str">'Trådlös mus'</span>, <span class="js-str">'Ergonomisk trådlös mus'</span>, <span class="js-str">'TM-001'</span>, <span class="js-str">'tradlos-mus'</span>, <span class="js-num">299</span>, <span class="js-kw">null</span>)
+laggTill.<span class="js-fn">run</span>(<span class="js-str">'Mekaniskt tangentbord'</span>, <span class="js-str">'RGB mekaniskt tangentbord'</span>, <span class="js-str">'MT-001'</span>, <span class="js-str">'mekaniskt-tangentbord'</span>, <span class="js-num">1299</span>, <span class="js-kw">null</span>)
+
+<span class="js-kom">// Verifiera att de hamnade i databasen</span>
+<span class="js-kw">const</span> alla = db.<span class="js-fn">prepare</span>(<span class="js-str">'SELECT * FROM produkter'</span>).<span class="js-fn">all</span>()
+console.<span class="js-fn">log</span>(<span class="js-str">'Produkter i databasen:'</span>)
+console.<span class="js-fn">table</span>(alla)</pre>
+
+            <ul class="punkt-lista" style="margin-top:12px">
+              <li><span class="hak" style="background:#0d9488">✓</span> <strong>prepare()</strong> — skapar en återanvändbar SQL-fråga</li>
+              <li><span class="hak" style="background:#0d9488">✓</span> <strong>run()</strong> — kör frågan med de värden du skickar in</li>
+              <li><span class="hak" style="background:#0d9488">✓</span> <strong>?-platshållare</strong> — skyddar mot att användare kan hacka databasen</li>
+              <li><span class="hak" style="background:#0d9488">✓</span> <strong>console.table()</strong> — visar data snyggt i terminalen som en tabell</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- STEG 3 -->
+        <div class="steg">
+          <div class="steg-header">
+            <span class="steg-nr" style="background:#7c3aed">3</span>
+            <div class="steg-meta">
+              <p class="steg-etikett">Express</p>
+              <p class="steg-titel">Bygga servern — server.js</p>
+            </div>
+          </div>
+          <div class="steg-body">
+            <div class="forklaring">
+              <span class="forklaring-ikon">&#9432;</span>
+              <span>
+                <strong>server.js</strong> är "bryggan" mellan databasen och React.
+                Den lyssnar på port 3000 och svarar med JSON när React frågar efter produkter.
+              </span>
+            </div>
+
+            <p class="kod-label">server.js — hela backenden</p>
+            <pre class="kod-block"><span class="js-kw">const</span> express  = <span class="js-fn">require</span>(<span class="js-str">'express'</span>)
+<span class="js-kw">const</span> cors     = <span class="js-fn">require</span>(<span class="js-str">'cors'</span>)
+<span class="js-kw">const</span> Database = <span class="js-fn">require</span>(<span class="js-str">'better-sqlite3'</span>)
+
+<span class="js-kw">const</span> app  = <span class="js-fn">express</span>()
+<span class="js-kw">const</span> port = <span class="js-num">3000</span>
+
+<span class="js-kom">// Tillåter React (annan port) att hämta data utan blockering</span>
+app.<span class="js-fn">use</span>(<span class="js-fn">cors</span>())
+app.<span class="js-fn">use</span>(express.<span class="js-fn">json</span>())
+
+<span class="js-kom">// Kopplar upp mot vår databas (måste redan existera)</span>
+<span class="js-kw">const</span> db = <span class="js-kw">new</span> <span class="js-fn">Database</span>(<span class="js-str">'produkter.db'</span>, { fileMustExist: <span class="js-kw">true</span> })
+
+<span class="js-kom">// GET /api/produkter — hämta alla produkter</span>
+app.<span class="js-fn">get</span>(<span class="js-str">'/api/produkter'</span>, (req, res) => {
+  <span class="js-kw">const</span> produkter = db.<span class="js-fn">prepare</span>(<span class="js-str">'SELECT * FROM produkter'</span>).<span class="js-fn">all</span>()
+  res.<span class="js-fn">json</span>(produkter)   <span class="js-kom">// Skickar tillbaka som JSON-lista</span>
+})
+
+<span class="js-kom">// GET /api/produkter/:slug — hämta EN specifik produkt</span>
+app.<span class="js-fn">get</span>(<span class="js-str">'/api/produkter/:slug'</span>, (req, res) => {
+  <span class="js-kw">const</span> produkt = db.<span class="js-fn">prepare</span>(<span class="js-str">'SELECT * FROM produkter WHERE slug = ?'</span>)
+    .<span class="js-fn">get</span>(req.params.slug)   <span class="js-kom">// .get() = en rad, .all() = många rader</span>
+  <span class="js-kw">if</span> (!produkt) <span class="js-kw">return</span> res.<span class="js-fn">status</span>(<span class="js-num">404</span>).<span class="js-fn">json</span>({ error: <span class="js-str">'Hittades inte'</span> })
+  res.<span class="js-fn">json</span>(produkt)
+})
+
+app.<span class="js-fn">listen</span>(port, () => {
+  console.<span class="js-fn">log</span>(<span class="js-str">`Server körs på http://localhost:${port}`</span>)
+})</pre>
+
+            <ul class="punkt-lista" style="margin-top:12px">
+              <li><span class="hak" style="background:#7c3aed">✓</span> <strong>cors()</strong> — utan detta blockerar webbläsaren React från att hämta data</li>
+              <li><span class="hak" style="background:#7c3aed">✓</span> <strong>fileMustExist: true</strong> — kraschar direkt om db-filen saknas (bra felmeddelande)</li>
+              <li><span class="hak" style="background:#7c3aed">✓</span> <strong>.all()</strong> — returnerar en lista med alla matchande rader</li>
+              <li><span class="hak" style="background:#7c3aed">✓</span> <strong>.get()</strong> — returnerar en enda rad (eller undefined om den inte finns)</li>
+              <li><span class="hak" style="background:#7c3aed">✓</span> <strong>res.json()</strong> — omvandlar automatiskt JS-objekt till JSON och skickar</li>
+            </ul>
+
+            <div class="tips">
+              <strong>Starta servern:</strong> &nbsp;<code>node server.js</code>
+              &nbsp;— låt den köra i terminalen under hela utvecklingen.
+            </div>
+          </div>
+        </div>
+
+        <!-- STEG 4 -->
+        <div class="steg">
+          <div class="steg-header">
+            <span class="steg-nr" style="background:#b45309">4</span>
+            <div class="steg-meta">
+              <p class="steg-etikett">React</p>
+              <p class="steg-titel">Produkter.jsx — sidan som hämtar och visar produkterna</p>
+            </div>
+          </div>
+          <div class="steg-body">
+            <div class="forklaring">
+              <span class="forklaring-ikon">&#9432;</span>
+              <span>
+                React-sidan använder <strong>useEffect</strong> för att anropa API:et direkt
+                när sidan laddas, sparar svaret i <strong>useState</strong> och ritar ut
+                ett kort per produkt med <strong>.map()</strong>.
+              </span>
+            </div>
+
+            <p class="kod-label">Produkter.jsx — hämta data från API:et</p>
+            <pre class="kod-block"><span class="js-kw">import</span> React, { useState, useEffect } from <span class="js-str">'react'</span>
+<span class="js-kw">import</span> { Link } from <span class="js-str">'react-router-dom'</span>
+<span class="js-kw">import</span> <span class="js-str">'./Produkter.css'</span>
+
+<span class="js-kw">const</span> <span class="js-fn">Produkter</span> = () => {
+  <span class="js-kom">// Tre tillstånd: data, laddning, fel</span>
+  <span class="js-kw">const</span> [produkter, setProdukter] = <span class="js-fn">useState</span>([])
+  <span class="js-kw">const</span> [loading,   setLoading]   = <span class="js-fn">useState</span>(<span class="js-kw">true</span>)
+  <span class="js-kw">const</span> [error,     setError]     = <span class="js-fn">useState</span>(<span class="js-kw">null</span>)
+
+  <span class="js-kom">// Körs EN gång när sidan dyker upp (tom array [] = inga beroenden)</span>
+  <span class="js-fn">useEffect</span>(() => {
+    <span class="js-fn">fetch</span>(<span class="js-str">'http://localhost:3000/api/produkter'</span>)
+      .<span class="js-fn">then</span>(res => res.<span class="js-fn">json</span>())      <span class="js-kom">// Omvandla JSON-text → JS-lista</span>
+      .<span class="js-fn">then</span>(data => {
+        <span class="js-fn">setProdukter</span>(data)             <span class="js-kom">// Spara produkterna i state</span>
+        <span class="js-fn">setLoading</span>(<span class="js-kw">false</span>)             <span class="js-kom">// Sluta visa "laddar..."</span>
+      })
+      .<span class="js-fn">catch</span>(err => {
+        <span class="js-fn">setError</span>(err.message)          <span class="js-kom">// Visa felmeddelande om något gick fel</span>
+        <span class="js-fn">setLoading</span>(<span class="js-kw">false</span>)
+      })
+  }, [])
+
+  <span class="js-kw">if</span> (loading) <span class="js-kw">return</span> &lt;p&gt;Laddar produkter...&lt;/p&gt;
+  <span class="js-kw">if</span> (error)   <span class="js-kw">return</span> &lt;p&gt;Fel: {error}&lt;/p&gt;
+
+  <span class="js-kw">return</span> (
+    &lt;div className=<span class="js-str">"produkter-container"</span>&gt;
+      &lt;h1&gt;Våra Produkter&lt;/h1&gt;
+
+      <span class="js-kom">/* Loopa och rita ett kort för varje produkt */</span>
+      &lt;div className=<span class="js-str">"produkter-grid"</span>&gt;
+        {produkter.<span class="js-fn">map</span>(p => (
+          &lt;Link key={p.id} to={`/produkter/${p.slug}`} className=<span class="js-str">"produkt-card"</span>&gt;
+            &lt;h3&gt;{p.namn}&lt;/h3&gt;
+            &lt;p&gt;{p.beskrivning}&lt;/p&gt;
+            &lt;span&gt;{p.pris} kr&lt;/span&gt;
+          &lt;/Link&gt;
+        ))}
+      &lt;/div&gt;
+    &lt;/div&gt;
+  )
+}
+
+<span class="js-kw">export default</span> Produkter</pre>
+
+            <ul class="punkt-lista" style="margin-top:12px">
+              <li><span class="hak" style="background:#b45309">✓</span> <strong>useState([])</strong> — börjar med en tom lista tills data hämtats</li>
+              <li><span class="hak" style="background:#b45309">✓</span> <strong>useEffect(() =&gt; …, [])</strong> — körs en gång, direkt när sidan visas</li>
+              <li><span class="hak" style="background:#b45309">✓</span> <strong>fetch().then(res =&gt; res.json())</strong> — hämtar och tolkar JSON-svaret</li>
+              <li><span class="hak" style="background:#b45309">✓</span> <strong>.map(p =&gt; &lt;...&gt;)</strong> — skapar ett HTML-kort per produkt i listan</li>
+              <li><span class="hak" style="background:#b45309">✓</span> <strong>key={p.id}</strong> — React behöver ett unikt id på varje listelement</li>
+              <li><span class="hak" style="background:#b45309">✓</span> <strong>Link to={`/produkter/${p.slug}`}</strong> — varje kort är klickbart och leder till detaljsidan</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- STEG 5 -->
+        <div class="steg">
+          <div class="steg-header">
+            <span class="steg-nr" style="background:#be185d">5</span>
+            <div class="steg-meta">
+              <p class="steg-etikett">Verifiera</p>
+              <p class="steg-titel">Kontrollera i webbläsaren att API:et returnerar rätt JSON</p>
+            </div>
+          </div>
+          <div class="steg-body">
+            <div class="forklaring">
+              <span class="forklaring-ikon">&#9432;</span>
+              <span>
+                Innan du öppnar React kan du testa API:et direkt i webbläsaren.
+                Klistra in URL:en nedan — om servern svarar med en JSON-lista fungerar allt!
+              </span>
+            </div>
+
+            <p class="kod-label">Öppna i webbläsaren</p>
+            <div class="url-rad">
+              <span class="url-metod">GET</span>
+              <span class="url-text">http://localhost:3000/api/produkter</span>
+            </div>
+
+            <p class="kod-label" style="margin-top:14px">Så här ser svaret ut (JSON)</p>
+            <div class="json-vy">[
+  {
+    <span class="json-key">"id"</span>: 1,
+    <span class="json-key">"namn"</span>: <span class="json-str">"Laptop Pro"</span>,
+    <span class="json-key">"beskrivning"</span>: <span class="json-str">"Kraftfull bärbar dator"</span>,
+    <span class="json-key">"sku"</span>: <span class="json-str">"LP-001"</span>,
+    <span class="json-key">"slug"</span>: <span class="json-str">"laptop-pro"</span>,
+    <span class="json-key">"pris"</span>: <span class="json-num">9999</span>,
+    <span class="json-key">"image"</span>: <span class="json-bool">null</span>
+  },
+  {
+    <span class="json-key">"id"</span>: 2,
+    <span class="json-key">"namn"</span>: <span class="json-str">"Trådlös mus"</span>,
+    <span class="json-key">"beskrivning"</span>: <span class="json-str">"Ergonomisk trådlös mus"</span>,
+    <span class="json-key">"sku"</span>: <span class="json-str">"TM-001"</span>,
+    <span class="json-key">"slug"</span>: <span class="json-str">"tradlos-mus"</span>,
+    <span class="json-key">"pris"</span>: <span class="json-num">299</span>,
+    <span class="json-key">"image"</span>: <span class="json-bool">null</span>
+  }
+]</div>
+
+            <ul class="punkt-lista" style="margin-top:14px">
+              <li><span class="hak" style="background:#be185d">✓</span> Svaret är en <strong>JSON-lista</strong> (hakparentes <code>[ ]</code> = lista, klamrar <code>{ }</code> = objekt)</li>
+              <li><span class="hak" style="background:#be185d">✓</span> Varje produkt har ett <strong>id</strong> — det skapades automatiskt av AUTOINCREMENT</li>
+              <li><span class="hak" style="background:#be185d">✓</span> Kolumnnamnen i SQL = nycklar i JSON (t.ex. <code>namn</code>, <code>pris</code>, <code>slug</code>)</li>
+              <li><span class="hak" style="background:#be185d">✓</span> En ensam produkt: <code>http://localhost:3000/api/produkter/laptop-pro</code></li>
+            </ul>
+
+            <div class="tips">
+              <strong>Tips:</strong> Installera webbläsartillägget <em>JSON Formatter</em> eller <em>JSONVue</em>
+              så visas JSON med färger och indragna rader direkt i webbläsaren.
+            </div>
+          </div>
+        </div>
+
+      </div><!-- /steg-container -->
+
+      <!-- ── App.jsx-hint ── -->
+      <div class="apphint">
+        <p class="apphint-rubrik">Glöm inte! — Koppla in sidan i App.jsx</p>
+        <p class="apphint-under">
+          En ny sida i React syns inte automatiskt. Du måste importera komponenten
+          och lägga till en <strong>Route</strong> i <strong>App.jsx</strong> så att React
+          vet vilken URL som ska visa sidan.
+        </p>
+
+        <p class="kod-label">App.jsx — lägg till dessa två rader</p>
+        <pre class="kod-block"><span class="js-kom">// 1. Importera komponenten högst upp i filen</span>
+<span class="js-kw">import</span> Produkter <span class="js-kw">from</span> <span class="js-str">'./pages/Produkter'</span>
+
+<span class="js-kom">// 2. Lägg till en Route inuti &lt;Routes&gt;</span>
+&lt;Route path=<span class="js-str">"/produkter"</span> element={&lt;Produkter /&gt;} /&gt;</pre>
+
+        <ul class="punkt-lista" style="margin-top:14px">
+          <li><span class="hak" style="background:#d97706">✓</span> Importen ska stå <strong>högst upp</strong> i filen, tillsammans med de andra importerna</li>
+          <li><span class="hak" style="background:#d97706">✓</span> Route-raden ska stå <strong>inuti</strong> <code>&lt;Routes&gt;...&lt;/Routes&gt;</code></li>
+          <li><span class="hak" style="background:#d97706">✓</span> Kontrollera att path och din URL-adress stämmer överens (<code>/produkter</code>)</li>
+          <li><span class="hak" style="background:#d97706">✓</span> Gå sedan till <code>http://localhost:5173/produkter</code> i webbläsaren för att testa</li>
+        </ul>
+      </div>
+
+    </div><!-- /innehall -->
+  </div><!-- /sida -->
+</body>
+</html>

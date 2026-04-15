@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python skills/ui-ux-pro-max/scripts/search.py \"portfolio student developer personal modern clean\" --design-system -p \"James Portfolio\")",
+      "Bash(py --version)"
+    ]
+  }
+}
